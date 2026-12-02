@@ -1,0 +1,50 @@
+【第4页】
+额定值与特性曲线 / Rating & Characteristic Curves
+脉冲降额曲线 / Pulse Derating Curve
+峰值功率或电流的峰值脉冲降额百分比 / Peak Pulse Derating in Percent of Peak Power or Current
+环境温度（°C） / Ambient Temperature (°C)
+按 R.E.A. 定义的 10 × 1000 波形 / 10 x 1000 Waveform as Defined by R.E.A.
+最大非重复浪涌电流 / Maximum Non-Repetitive Surge Current
+峰值正向浪涌电流（A） / Peak Forward Surge Current (Amps)
+脉冲宽度 8.3 ms，单个半正弦波 / Pulse Width 8.3 ms; Single Half Sine-Wave
+60 Hz 下的周期数 / Number of Cycles at 60 Hz
+脉冲波形 / Pulse Waveform
+IP，峰值脉冲电流（%） / IP, Peak Pulse Current (%)
+上升时间 TR = 10 µs；峰值（IRSM）；半值 = IRSM/2 / TR = 10 µs; Peak value (IRSM); Half value = IRSM/2
+脉冲宽度 TP 定义为峰值电流衰减至 IPSM 的 50% 所对应的点。 / Pulse width (TP) is defined as that point where the peak current decays to 50% of IPSM.
+按 R.E.A. 定义的 10 × 1000 波形；TA = 25 °C；T，时间（ms）。 / 10 x 1000 waveform as defined by R.E.A.; TA = 25 °C; T, Time (ms).
+典型结电容 / Typical Junction Capacitance
+CJ，结电容（pF）；VBR，反向击穿电压（V） / CJ - Junction Capacitance (pF); VBR - Reverse Breakdown Voltage (V)
+双向，V=0 V；单向，V=0 V；单向，在 VR 下；双向，在 VR 下。 / Bidirectional, V=0 V; Unidirectional, V=0 V; Unidirectional @ VR; Bidirectional @ VR.
+TJ = 25 °C；f = 1.0 MHz；Vsig = 50 mV 峰峰值。 / TJ = 25 °C; f = 1.0 MHz; Vsig = 50 mVp-p.
+脉冲额定值曲线 / Pulse Rating Curve
+PP，峰值功率（kW）；TP，脉冲宽度 / PP, Peak Power (kW); TP, Pulse Width
+TA = 25 °C；非重复脉冲波形见脉冲波形图；5.0 mm 引线区。 / TA = 25 °C; Non-repetitive Pulse Waveform Shown in Pulse Waveform Graph; 5.0 mm Lead Areas.
+稳态功率降额曲线 / Steady State Power Derating Curve
+稳态耗散功率（W）；TL，引线温度（°C）；60 Hz 电阻性或电感性负载。 / Steady State Power Dissipation (W); TL, Lead Temperature (°C); 60 Hz Resistive or Inductive Load.
+规格如有变更，恕不另行通知。用户应验证器件在其具体应用中的实际性能。本文所述产品及本文档受本文末页以及 www.bourns.com/docs/legal/disclaimer.pdf 所载特定法律免责声明约束。 / Specifications are subject to change without notice. Users should verify actual device performance in their specific applications. The products described herein and this document are subject to specific legal disclaimers as set forth on the last page of this document, and at www.bourns.com/docs/legal/disclaimer.pdf.
+【第5页】
+包装信息 / Packaging Information
+产品以编带卷盘形式供货（见下图）。 / The product will be dispensed in tape and reel format (see diagram below).
+定位孔；单向；尾带；产品方向；器件；引带；末端；起始端；至少 10 个节距；进料方向。 / Index Hole; Unidirectional; Trailer; Product Orientation; Device; Leader; End; Start; 10 pitches (min.); Direction of Feed.
+尺寸单位：毫米（英寸）。 / DIMENSIONS: MM (INCHES).
+器件按照 EIA RS-481-A 标准及图示规格包装。 / Devices are packed in accordance with EIA standard RS-481-A and specifications shown here.
+项目；符号；7 英寸卷盘；13 英寸卷盘 / Item; Symbol; 7 Inch Reel; 13 Inch Reel
+载带宽度 A；载带长度 B；载带深度 C；定位孔 d；卷盘外径 D；卷盘内径 D1；进料孔直径 D2；定位孔位置 E；冲孔位置 F；冲孔节距 P；定位孔节距 P0；压型中心 P1；载带总厚度 T；载带宽度 W；卷盘宽度 W1；每卷数量。 / Carrier Width A; Carrier Length B; Carrier Depth C; Sprocket Hole d; Reel Outside Diameter D; Reel Inner Diameter D1; Feed Hole Diameter D2; Sprocket Hole Position E; Punch Hole Position F; Punch Hole Pitch P; Sprocket Hole Pitch P0; Embossment Center P1; Overall Tape Thickness T; Tape Width W; Reel Width W1; Quantity per Reel.
+表格所有尺寸和数量见原始表格。 / See the original table for all dimensions and quantities.
+修订日期：2020 年 9 月。 / REV. 09/20.
+规格如有变更，恕不另行通知。用户应验证器件在其具体应用中的实际性能。本文所述产品及本文档受本文末页以及 www.bourns.com/docs/legal/disclaimer.pdf 所载特定法律免责声明约束。 / Specifications are subject to change without notice. Users should verify actual device performance in their specific applications. The products described herein and this document are subject to specific legal disclaimers as set forth on the last page of this document, and at www.bourns.com/docs/legal/disclaimer.pdf.
+【第6页】
+法律声明的英文文本由于源 PDF 字体编码存在异常，部分无法可靠提取；应直接保留原页作为英文原文并与对应中文译文对照。 / The legal notice text is partially unavailable to reliable extraction due to the source PDF's font encoding; preserve the original page as the English source.
+法律免责声明。本免责声明适用于 Bourns, Inc. 及其关联公司（统称“Bourns”）制造或由其委托制造的 Bourns 产品的购买者和使用者。 / 原文见紧随本节的原始第 6 页。
+除非另有明确书面说明，Bourns 产品及相关数据手册可能随时更改，恕不另行通知。用户在订购 Bourns 产品之前，应检查并获取最新的相关信息，确认其为当前版本且完整。 / 原文见紧随本节的原始第 6 页。
+数据手册中列出的 Bourns 产品特性和参数基于实验室条件；有关产品适合某类应用的说明基于 Bourns 对一般应用典型要求的了解。由于（i）Bourns 产品与用户应用中其他元件的组合，或（ii）用户应用自身环境，Bourns 产品在用户应用中的特性和参数可能与数据手册不同。产品特性与参数也可能因应用不同而变化，实际性能可能随时间变化。用户应始终验证 Bourns 产品在其具体器件和应用中的实际性能，并独立判断需要在其器件或应用设计中增加多少测试裕量，以补偿实验室与实际条件之间的差异。 / 原文见紧随本节的原始第 6 页。
+除非 Bourns 明确指定某个 Bourns 产品符合特定行业标准（例如 ISO/TS 16949）或特定认证（例如 UL 列名或认可），否则 Bourns 对个别产品未达到该行业标准或认证要求不承担责任。Bourns 产品用户负责确保遵守适用于其器件或应用的安全相关要求和标准。 / 原文见紧随本节的原始第 6 页。
+Bourns 产品不推荐、未获授权且不打算用于核、救生、生命攸关或维生应用，也不用于故障或失效可能造成人身伤害、死亡、严重财产损失或环境损害的任何其他应用。除非经两名授权 Bourns 代表逐案明确具体书面批准，在此类未经授权的应用中使用 Bourns 产品可能不安全，风险完全由用户承担。生命攸关应用包括美国食品药品监督管理局确定的 III 类器件以及美国以外通常同等的分类。 / 原文见紧随本节的原始第 6 页。
+Bourns 在产品数据手册“应用”一节中明确标识适合汽车应用的 Bourns 标准产品。除非经两名授权 Bourns 代表逐案明确具体书面批准，其他 Bourns 标准产品用于汽车应用可能不安全，因此不推荐、未获授权且不打算用于该用途，风险完全由用户承担。如果 Bourns 在标准产品的数据手册中明确标识汽车应用的某个子类别（例如信息娱乐或照明），这表示 Bourns 已审查该标准产品，并确定在考虑将其用于汽车应用时，应仅用于该子类别。数据手册中任何关于 Bourns 标准产品符合 AEC-Q 标准或属于“汽车级”的说明，本身并不表示 Bourns 已批准该产品用于汽车应用。 / 原文见紧随本节的原始第 6 页。
+Bourns 标准产品通常未经测试以符合美国联邦航空管理局标准，或适用于设计或制造供航空器或航天应用产品的任何其他通常等效的政府机构标准。Bourns 在产品数据手册“应用”一节中明确标识适合航空器或航天应用的 Bourns 标准产品。除非经两名授权 Bourns 代表逐案明确具体书面批准，任何其他 Bourns 标准产品用于航空器或航天应用可能不安全，因此不推荐、未获授权且不打算用于该用途，风险完全由用户承担。 / 原文见紧随本节的原始第 6 页。
+适用于 Bourns 定制产品的用途和测试程度，应由 Bourns 与该定制产品所针对的用户逐案协商。若 Bourns 与用户就此类测试的用途及程度未达成书面协议，则上述适用于 Bourns 标准产品的条款也适用于此类 Bourns 定制产品。 / 原文见紧随本节的原始第 6 页。
+用户不得销售、转让、出口或再出口任何 Bourns 产品或技术用于涉及核、化学、生物武器或导弹的设计、开发、生产、使用或储存的活动，也不得在从事与此类装置有关活动的设施中使用 Bourns 产品或技术。上述限制适用于违反国家或国际禁令（包括禁运或国际法规）的所有用途和应用。此外，在任何情况下，Bourns 产品以及 Bourns 技术和技术资料均不得出口或再出口到受国际制裁或禁运的国家。未经 Bourns 和／或美国政府事先授权，不得向无资格接收美国商品、软件及技术资料的任何一方转售、转让或再出口 Bourns 产品。 / 原文见紧随本节的原始第 6 页。
+在适用法律允许的最大范围内，Bourns 不承担（i）任何特殊、惩罚性、后果性、附带或间接损害，或收入、利润损失的责任；并且（ii）不提供任何默示保证，包括特定用途适用性、不侵权和适销性的默示保证。 / 原文见紧随本节的原始第 6 页。
+为方便用户，本法律免责声明的德语、西班牙语、日语、繁体中文和简体中文双语版本可在以下位置获取：http://www.bourns.com/legal/disclaimers-terms-and-policies 及 http://www.bourns.com/docs/Legal/disclaimer.pdf。 / 原文见紧随本节的原始第 6 页。
+

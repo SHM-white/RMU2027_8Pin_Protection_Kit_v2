@@ -1,0 +1,566 @@
+Features                                   • Reinforced insulation for 250VAC working voltage
+                                           • Clearance and creepage distance: 8mm
+                                           • 5kVAC I/P to O/P 2MOPP isolation                                                                       DC/DC Converter
+Regulated                                  • 2µA patient leakage current
+                                           • Industry standard pinout
+Converter                                  • 2:1 and 4:1 wide input range                                                                           REM10
+Description                                                                                                                                         10 Watt
+The REM10 series of medical grade regulated DC/DC converters features reinforced 5kVAC/1 minute
+isolation with low 2µA leakage and are 60601-1 3rd Ed. certified for 250VAC continuous working.                                                     2:1 & 4:1
+The compact DIP24 package offers tightly regulated single and dual outputs, even under no-load
+conditions. The outputs are short circuit and overload protected. The converters are available in two                                               DIP24
+different pinning options and optionally with an external control pin for standby consumption as low as
+12.5mW. The converters are fully certified to CB, IEC/EN and ANSI/AAMI standards and carry UL mark.                                                 Single and Dual
+Selection Guide                                                                                                                                     Output
+Part                                 Input                     Output           Output                       Efficiency           Max. Capacitive
+Number                          Voltage Range                  Voltage          Current                          typ.                  Load
+                                     [VDC]                      [VDC]            [mA]                            [%]                   [µF]
+REM10-xx3.3S/ (3,4)             5 / 12 / 24 / 48                 3.3             2500                 80 / 83 / 83 / 82.5                 3000
+REM10-xx05S/   (3,4)
+                                5 / 12 / 24 / 48                  5              2000            84 / 85.5 / 86.5 / 86.5                  2500
+REM10-xx12S/ (3,4)              5 / 12 / 24 / 48                 12               830                 86.5 / 88 / 89 / 89                  430
+REM10-xx15S/   (3,4)
+                                5 / 12 / 24 / 48                 15               670                   87 / 89 / 89 / 89                  350
+REM10-xx24S/ (3,4)              5 / 12 / 24 / 48                 24               416                 85.5 / 89 / 89 / 88.                 125
+REM10-xx05D/   (3,4)
+                                5 / 12 / 24 / 48                 ±5             ±1000                   83 / 84 / 85 / 85                 ±1440          C
+                                                                                                                                                             O
+                                                                                                                                                                 M
+                                                                                                                                                                     C O N V ER
+                                                                                                                                                                                  T
+                                                                                                                                                                                                C
+                                                                                                                                                                                                    O
+                                                                                                                                                                                                        M
+                                                                                                                                                                                                            CO NVE R
+                                                                                                                                                                                                                       T
+
+
+
+
+                                                                                                                                                                                                                       E
+                                                                                                                                                                                  E
+
+
+
+
+                                                                                                                                                                                           RE
+                                                                                                                                                    RE
+
+
+
+
+                                                                                                                                                                                                                           R
+                                                                                                                                                                                      R
+REM10-xx12D/ (3,4)              5 / 12 / 24 / 48                ±12              ±416                 85.5 / 89 / 89 / 88                 ±250
+
+
+
+
+                                                                                                                                                                                                                           S
+                                                                                                                                                                                      S
+                                                                                                                                                         RoHS 2 +
+                                                                                                                                                          compliant
+                                                                                                                                                                                                REACH
+                                                                                                                                                                                                            compliant
+                                                                                                                                                                                                                                ERP
+                                                                                                                                                                                                                                compliant
+REM10-xx15D/ (3,4)              5 / 12 / 24 / 48                ±15              ±333                 86.5 / 88 / 89 / 88                 ±180                   10 from 10
+
+
+
+
+                                                                                                                                                                                           CO
+                                                                                                                                                    CO
+
+
+
+
+                                                                                                                                                                                                                           TS
+                                                                                                                                                                                      TS
+                                                                                                                                                     M                                      M
+
+
+
+
+                                                                                                                                                                                                                       C
+                                                                                                                                                                                  C
+                                                                                                                                                         PL                       U             P                      U
+                                                                                                                                                                 IA N       D                       LIA         D
+
+REM10-xx3.3SW/ (3,4)                24 / 48                      3.3             2500                         83 / 82.5                   3000
+                                                                                                                                                                      T PRO                             N T PRO
+
+
+
+
+REM10-xx05SW/       (3,4)
+                                    24 / 48                       5              2000                       86.5 / 86.5                   2500
+REM10-xx12SW/ (3,4)                 24 / 48                      12               830                          89 / 89                     430
+REM10-xx15SW/       (3,4)
+                                    24 / 48                      15               670                          89 / 89                     350      E314885
+REM10-xx24SW/ (3,4)                 24 / 48                      24               416                         89 / 88.5                    125
+REM10-xx05DW/       (3,4)
+                                    24 / 48                      ±5             ±1000                          85 / 85                    ±1440
+REM10-xx12DW/ (3,4)                 24 / 48                     ±12              ±416                          89 / 88                    ±250
+REM10-xx15DW/       (3,4)
+                                    24 / 48                     ±15              ±333                          88 / 88                    ±180                                             2MOPP
+                                                                                                                                                                                           250VAC
+Model Numbering                                                                                                                                          IEC/EN60601-1 certified
+                       REM10- __ __ __ __ / __ __                                                                                                        CSA/CAN C22.2 60601-01 certified
+                                                                                                                                                         ANSI/AAMI ES60601-1 certified
+      Output Power                                                                                                          “CTRL Option (4)”            EN55011 certified
+     Input Voltage (1)                                                                                                      Pinning (3)
+     Output Voltage                                                                                                         Input Type (2)
+      Single or Dual
+           Notes:
+             Note1: for 4:1 Input Voltage Type add “W”, see Note 2.
+           		                  2:1           nom. Vin           4:1 “W”      nom. Vin
+           			 xx= 4.5-9 Vin = “05”                           xx= 9-36Vin =     “24”
+           			 xx= 9-18Vin                 = “12”             xx= 18-75Vin =    “48”
+           			 xx= 18-36Vin = “24”
+           			 xx= 36-75Vin = “48”
+
+                Note2: Blank for Standard 2:1 Input Voltage Range; „W“ suffix for 4:1 Input Voltage Range
+                Note3: „A“ suffix for A pinning; „C“ suffix for C pinning, for more details refer to Package Style and Pinning
+                Note4: „CTRL“ suffix for control pin option, for A pinning only, for C pinning not available
+                        Examples:
+                        REM10-0512D/A       =     2:1 Input,    4.5-9Vin,   ±12Vout,   pinout „A“,    without control pin
+                        REM10-1215S/C       =     2:1 Input,    9-18Vin,    15Vout,    pinout „C“,    without control pin
+                        REM10-4815SW/A/CTRL =     4:1 Input,    36-75Vin,   15Vout,    pinout „A“     with control pin
+                        REM10-243.3SW/C     =     4:1 Input,    9-36Vin,    3.3Vout,   pinout „C“,    without control pin
+
+
+www.recom-power.com                                                                                  REV.: 13/2023                                                                                                                    MED-1
+                                                                                                                         REM10
+DC/DC Converter                                                                                                                    Series
+Specifications (measured @ Ta= 25°C, nominal input voltage, full load and after warm-up)
+BASIC CHARACTERISTICS
+Parameter                                                           Condition                              Min.           Typ.         Max.
+                                                                                    5Vin nom.                                          16VDC
+                                                                                   12Vin nom.                                          25VDC
+                                                    2:1 input
+Absolute Maximum Input Voltage                                                     24Vin nom.                                          50VDC
+( 3sec max.)                                                                       48Vin nom.                                         100VDC
+                                                                                   24Vin nom.                                          50VDC
+                                                    4:1 input
+                                                                                   48Vin nom.                                         100VDC
+                                                                                    5Vin nom.               4VDC                       4.5VDC
+                                                                                   12Vin nom.               8VDC                        9VDC
+                                                    2:1 input
+                                                                                   24Vin nom.              16VDC                       18VDC
+Under Voltage Lockout
+                                                                                   48Vin nom.              33VDC                       36VDC
+                                                                                   24Vin nom.               8VDC                        9VDC
+                                                    4:1 input
+                                                                                   48Vin nom.              16VDC                       18VDC
+Start-up Time                     constant resistive load, Power up or Remote ON/OFF                                      30ms
+Remote ON/OFF                                                       DC-DC ON                                                       Open or 0-1.2VDC
+(referenced to -Vin Pin)                                            DC-DC OFF                                                            2.2-12VDC
+Current of CTRL Pin                                                                                      -0.5mA                         1mA
+Remote OFF Input Current                                                                                                 2.5mA
+Internal Operating Frequency                                                                             270kHz           300kHz       330kHz
+                                                     10µF/25V X7R MLCC for 3.3, 5Vout                                    30mVp-p
+Output Ripple and Noise
+                                                     10µF/25V X7R MLCC for 12, 15Vout                                    40mVp-p
+(20MHz BW limited)
+                                                      4.7µF/50V X7R MLCC for 24Vout                                      50mVp-p
+ Efficiency vs. Load
+                                                                              REM10-1212D
+                                                   100
+                                                    90
+                                                    80
+                                                    70
+                                  Efficiency [%]
+
+
+
+
+                                                    60
+                                                    50
+                                                    40
+                                                   30
+                                                    20
+                                                    10
+                                                    0
+                                                        10     20     30      40       50   60   70   80     90 100
+                                                                                      Load [%]
+
+REGULATIONS
+Parameter                                                         Condition                                 Type                                Value
+Output Accuracy                                                                                                                               ±1.0%
+Line Regulation                                                                                             Single                            ±0.2%
+                                                              low line to high line
+                                                                                                             Dual                             ±0.5%
+                                                                                                            Single                              0.2%
+Load Regulation                                               no load to full load
+                                                                                                             Dual                               1.0%
+Cross Regulation                                    asymmetrical load 25% / Full Load                 only Dual Output                        ±5.0%
+Transient Response                                           25% load step change                                                              250µs
+
+www.recom-power.com                                                            REV.: 13/2023                                                  MED-2
+                                                                                                                            REM10
+DC/DC Converter                                                                                                                               Series
+Specifications (measured @ Ta= 25°C, nominal input voltage, full load and after warm-up)
+PROTECTIONS
+Parameter                                                    Condition                                     Type                                            Value
+Short Circuit Protection (SCP)                                                                                                          continuous, auto-recovery
+Over Load Protection (OLP)                                  % of Iout rated                                                              Hiccup mode, 150% typ.
+                                                                                                              3.3Vout                    3.7VDC min. / 5VDC max.
+                                                                                                                5Vout                   5.6VDC min. / 7VDC max.
+                                                                                                    Single    12Vout                  13.5VDC min. / 16VDC max.
+                                                                                                              15Vout                  18.3VDC min. / 22VDC max.
+Output Over Voltage Protection (OVP)
+                                                                                                               24Vout               29.1VDC min. / 34.5VDC max.
+                                                                                                             5Vout                      5.6VDC min. / 7VDC max.
+                                                                                                       Dual 12Vout                  13.5VDC min. / 18.2VDC max.
+                                                                                                            15Vout                      17VDC min. / 22VDC max.
+Isolation Voltage                                            I/P to O/P                                                                         5kVAC / 1 minute
+                                                           working voltage                                                                   250VAC / continuous
+Isolation Capacitance                                                                                                                       12pF typ. / 17pF max.
+Leakage Current                                             240VAC, 60Hz                                                                                     2µA
+Insulation Grade                                                                                                                                       reinforced
+Means of Protection                                                                                                                                       2MOPP
+Medical Device Classification                                                                                                                built-in power supply
+Internal Clearance and Creepage                               I/P to O/P                                                                                   ≥8mm
+                                                                                                       “C” Pinning                                    >19.72mm
+External Clearance and Creepage                               I/P to O/P
+                                                                                                       “A” Pinning                                    >14.64mm
+              Notes:
+                 Note5: This Power module is not internally fused. A input line fuse must be always used
+
+                           Recommended Fuse:
+
+                                   2:1 Input Voltage      Fuse (slow blow)            4:1 Input Voltage      Fuse (slow blow)
+                                           5V                    T5A                        24V                      T2A
+                                          12V                    T2A                        48V                      T1A
+                                          24V                    T1A
+                                          48V                   T0.5A
+
+
+
+
+ENVIRONMENTAL
+Parameter                                                                     Condition                                                                    Value
+Maximum Case Temperature Range                                                                                                                -40°C to +105°C
+Maximum Ambient Temperature Range                                                                                               see“Thermal Calculation” below
+Temperature Coefficient                                                                                                                             0.02%/K typ.
+Thermal Impedance                                                  natural convection 0.1m/s                                                               18K/W
+Operating Altitude                                                                                                                                        5000m
+Operating Humidity                                                         non-condensing                                                     5% - 95% RH max.
+Pollution Degree                                                                                                                                             PD2
+MTBF                                                   according to MIL-HDBK-217F, G.B.        +25°C                                            3849 x 103 hours
+Thermal Shock                                                                                                              according to MIL-STD-810F standard
+Vibration                                                                                                                  according to MIL-STD-810F standard
+
+                                                                   continued on next page
+
+www.recom-power.com                                                        REV.: 13/2023                                                                   MED-3
+                                                                                                                                                                         REM10
+DC/DC Converter                                                                                                                                                                             Series
+Specifications (measured @ Ta= 25°C, nominal input voltage, full load and after warm-up)
+ Thermal Calculation                                                                          Tcase         = baseplate temperature                             [°C]
+                                                                                              Tover         = temperature losses                                [°C]
+                          hset = hfull load x fh                                              Tamb          = ambient temperature                               [°C]
+                                     Pout set                                                 Pout nom.     = nom. output power                                 [W]
+                          Pdiss =                - Pout set                                   Pout set      = output power set                                  [W]
+                                      hset
+                                                                                              Pdiss         = internal losses                                   [W]
+                          Tover = Rth x Pdiss                                                 Rth           = thermal impedance                                 [K/W]
+                                                                                              hset          = efficiency set                                    [%]
+                          Tamb = Tcase - Tover                                                hfull load    = efficiency @ full load                            [%]
+                                                                                              fh            = efficiency factor                                 []
+
+                          Efficiency Crosstable (%) @ full Load                                                                                          Efficiency Factor vs. Load
+                                                                                                                                     1.2
+                                                      Input Voltage
+                                  5           12        24      48    24W       48W                                                  1.0
+                         3.3S     80          83        83    82.5     83       82.5
+                         05S      84         85.5      86.5 86.5      86.5      86.5                             Efficiency Factor   0.8
+        Output Voltage
+
+
+
+
+                         12S     86.5         88        89      89     89        89
+                         15S      87          89        89      89     89        89                                                  0.6
+                         24S     85.5         89        89    88.5     89       88.5
+                         05D      83          84        85      85     85        85                                                  0.4
+                         12D     855          89        89      88     89        88
+                                                                                                                                     0.2
+                         15D     86.5         88        88      88     88        88
+
+                                                                                                                                     0.0
+                                                                                                                                           0   10   20     30   40      50   60   70   80   90 100
+                                                                                                                                                                 Load (%)
+ Practical Example:
+ Take the REM10-1212D with 12V Input Voltage, 50% load.
+ What is the maximum ambient operating temperature?
+
+   Tcase                  = 105°C                                     hset = 89 x 0.991 88.19%
+   Pout nom.              = 10W
+                                                                                   5
+   Pout set               = 10 x 0.5 = 5W                             Pdiss =               -5=          0.67W
+                                                                                 0.882
+   Rth                    = 18K/W
+   hfull load             = 89% (Crosstable)                          Tover = 18 x 0.67 = +12.1°C
+   fh                     = 0.991 (Graph)
+                                                                      Tamb = 105 - 12.1 = +92.9°C
+
+
+
+
+SAFETY AND CERTIFICATIONS
+Certificate Type (Safety)                                                                                    Report / File Number                                                               Standard
+Medical Electric Equipment, General Requirements for Safety and Essential Perfor-                                                                                            CAN/CSA-C22.2 No. 60601-1:08
+                                                                                                                            E314885-A6-CB-1
+mance                                                                                                                                                                           ANSI/AAMI ES60601-1:2005
+Medical Electric Equipment, General Requirements for Safety and Essential Perfor-                                                                                    IEC60601-1:2005 + C2:2007 3rd Edition
+                                                                                                                            E314885-A6-CB-1
+mance (CB Scheme)                                                                                                                                                                        EN60601-1:2006
+EAC                                                                                                                              RU-AT.49.09571                              TP TC 004/2011 TP TC 004/2011
+RoHS2                                                                                                                                                                    RoHS-2011/65/EU + AM-2015/863
+
+                                                                                       continued on next page
+
+www.recom-power.com                                                                         REV.: 13/2023                                                                                            MED-4
+                                                                                                                                      REM10
+DC/DC Converter                                                                                                                                      Series
+Specifications (measured @ Ta= 25°C, nominal input voltage, full load and after warm-up)
+Certificate Type (Others)                                                                               Conditions                               Standard / Criterion
+Medical electrical equipment - Part 1-2: General requirements for basic safety and essential
+                                                                                                                                                    EN60601-1-2:2015
+performance - Collateral standard: Electromagnetic compatibility - Requirements and tests
+Industrial, scientific and medical equipment - Radio frequency disturbance character-
+                                                                                                                                  EN55011:2009 + A1:2010 Class A & B
+istics - Limits and methods of measurement (7)
+ESD Electrostatic discharge immunity test                                                          Air ±15kV; Contact ±8kV                          EN61000-4-2:2008
+                                                                                                    10V/m (80-2500MHz)
+Radiated, radio-frequency, electromagnetic field immunity test                                        27V/m (385MHz)                    EN61000-4-3:2006 + A2:2010
+                                                                                                      28V/m (450MHz)
+Fast Transient and Burst Immunity (6)                                                                   DC Port: ±2kV                               EN61000-4-4:2012
+Surge Immunity (6)                                                                                      DC Port: ±2kV                               EN61000-4-5:2005
+Immunity to conducted disturbances, induced by radio-frequency fields                                      6Vr.m.s                                  EN61000-4-6:2013
+Power Frequency Magnetic Field                                                                             30A/m                                    EN61000-4-8:2009
+           Notes:
+              Note6: An external input filter capacitor is required if the model has to meet EN61000-4-4 or/and EN61000-4-5
+           		 Recommended components: 5Vin aluminum capacitor (Nippon Chemi-Con KY series, 1000µF/25V) and a reverse diode
+           				 (Vishay V10P45) to connect in parallel
+           			                 12Vin, 24Vin aluminum capacitor (Nippon Chemi-Con KY series, 470µF/50V)
+           			                        48Vin aluminum capacitor (Nippon Chemi-Con KY series, 330µF/100V)
+               Note7: The whole REM10 series can meet EMI Class A with no external filter. And Class B only with external components
+
+
+ EMC Filter Suggestion for Class B (8)
+
+                                                     L1                              L2        +Vin                           +Vout
+                        +Vin                                                                                                               +Vout
+                                          C1                      C2       C3
+
+                                                                                                 -Vin                         -Vout
+                         -Vin                                                                                                              -Vout
+
+    MODEL                                C1 (8)                  C2 (8)                   C3 (8)                     L1 (8)                        L2 (8)
+    REM10-05xxS_D                         N/A              22µF/16V MLCC            22µF/16V MLCC          3.3µH; 3.3A SMD Inductor             52µH CMC
+    REM10-12xxS_D
+                                   4.7µF/50V MLCC          4.7µF/50V MLCC                  N/A             10µH; 2.3A SMD Inductor             175µH CMC
+    REM10-24xxS_D(/W)
+    REM10-48xxS_D(/W)              1µF/100V MLCC          4.7µF/100V MLCC                  N/A             10µH; 2.3A SMD Inductor             419µH CMC
+
+                                        Notes:
+                                           Note8: The component values can be adapted according to customer´s application
+
+
+
+DIMENSION and PHYSICAL CHARACTERISTICS
+Parameter                                                                            Type                                                                        Value
+                                                                                     case                                         non-conductive black plastic (UL94-V2)
+Material                                                                             PCB                                                                   FR4 (UL94-V1)
+                                                                                    potting                                                           silicone (UL94-V0)
+Dimension (LxWxH)                                                                                                                            31.80 x 20.30 x 10.40mm
+Weight                                                                                                                                                              14g
+
+
+                                                                          continued on next page
+
+www.recom-power.com                                                             REV.: 13/2023                                                                    MED-5
+                                                                                                                                                     REM10
+DC/DC Converter                                                                                                                                                         Series
+Specifications (measured @ Ta= 25°C, nominal input voltage, full load and after warm-up)
+
+ Dimension Drawing (mm)
+   “A” Pinning (Standard)
+
+                                   embossed logo
+
+                                                                                                                                               Pin Connections
+                                                                                                                                                Pin # Single    Dual
+                                                                                                                                               1       CTRL*   CTRL*
+                                                                                                                                               2        -Vin    -Vin
+                                   31.8                                                       20.3
+                                                                                                                                               11        NC    -Vout
+                                                                                                                                               14      +Vout   +Vout
+                                                                                                                                               16      -Vout    Com
+                                                              10.4
+
+
+
+
+                                                                                                                                               22       +Vin    +Vin
+                                                                                                                                               23       +Vin    +Vin
+                                                                                                                                               * If the CTRL option is not chosen,
+                           Ø0.60+0.10 / -0.05                                     Recommended Footprint Details
+                                                              3.80
+
+
+
+
+                                                                                                                                                 Pin 1 will be absent
+                                                                                                     32.4 min.
+
+                                                                                       13.5                                                    NC=         not connected
+                                                                                                                                               Tolerance: xx.x= ±0.5mm
+
+
+
+
+                                                                                                                             8.0
+                                                                                   Ø0.90 +0.10/-0
+                                                                                                                                                        xx.xx=±0.25mm
+                                                                          2.54
+
+
+
+
+                  1 2                              11                                 23 22                      16 14
+                                                           6x2.54=15.24
+
+
+
+
+                                                                                                                             20.9 min.
+                                                                                                                                         *A minimum of 8mm clearance and creepage
+                          Bottom View                                                               Top View                             is required between primary and secondary
+                                                                                  1 2                                 11                 circuit to meet 2MOPP under IEC60601-1. No
+                   23 22                        16 14
+                                                                                                                                         copper traces and/or components are allowed
+           2.00            clearance = 14.64                                            2.54                                             in this area if 2MOPP is required.
+                                                           2.54
+
+
+
+
+                                                                                                                             8.0
+
+
+
+
+                                                                             restricted area*            8.0
+
+
+   “C” Pinning
+
+                                   embossed logo
+
+                                                                                                                                                Pin Connections
+                                                                                                                                                 Pin # Single    Dual
+                                                                                                                                                1        +Vin    +Vin
+                                     31.8                                                     20.3                                              11      No Pin   Com
+                                                                                                                                                12      -Vout   No Pin
+                                                                                                                                                13      +Vout   -Vout
+                                                              10.4
+
+
+
+
+                                                                                                                                                15      No Pin  +Vout
+                                                                                                                                                23       -Vin    -Vin
+                                                                                                                                                24       -Vin    -Vin
+                        Ø0.60+0.10 / -0.05
+                                                              3.80
+
+
+
+
+                                                                                  Recommended Footprint Details                                 Tolerance: xx.x= ±0.5mm
+                                                                                                     32.4 min.                                            xx.xx= ±0.25mm
+
+                                                                                        16.5
+                                                                                                                             8.0
+
+
+
+
+                                                                                   Ø0.90 +0.10/-0
+                                                                          2.54
+
+
+
+
+                  1                                11 12                         24 23                               15 13               *A minimum of 8mm clearance and creepage
+                                                           6x2.54=15.24
+
+
+
+
+                                                                                                                                         is required between primary and secondary
+                                                                                                                             20.9 min.
+
+
+
+
+                           Bottom View                                                          Top View                                 circuit to meet 2MOPP under IEC60601-1. No
+                  24 23                          15 13                            1                                  11 12               copper traces and/or components are allowed
+                                                                                                                                         in this area if 2MOPP is required.
+           2.00           clearance = 19.72                                             2.54
+                                                           2.54
+
+
+
+
+                                                                                                                             8.0
+
+
+
+
+                                                                                 restricted area*
+                                                                                                               8.0
+
+
+www.recom-power.com                                                                     REV.: 13/2023                                                                                MED-6
+                                                                                                                                                                                       REM10
+DC/DC Converter                                                                                                                                                                                                Series
+Specifications (measured @ Ta= 25°C, nominal input voltage, full load and after warm-up)
+PACKAGING INFORMATION
+Parameter                                                                                                              Type                                                                                                       Value
+Packaging Dimension (LxWxH)                                                                                            tube                                                                                255 x 21.8 x 16.5mm
+Packaging Quantity                                                                                                                                                                                                                  7pcs
+Storage Temperature Range                                                                                                                                                                                         -55°C to +125°C
+Stoarge Humidity                                                                                          non-condensing                                                                                      5% to 95% RH max.
+
+    Tube Dimension Drawing (mm)
+
+
+
+
+                                                                                                                                       11.5±0.75
+
+                                                                                                                                                   16.5±0.75
+                                                                                                             0.5±0.2
+
+
+
+
+                                                                                                     11±0.75
+
+                                                                                                   21.8±0.75
+
+
+
+
+The product information and specifications may be subject to changes even without prior written notice.The product has been designed for various applications; its suitability lies in the responsibility of each customer. The products
+ are not authorized for use in safety-critical applications without RECOM’s explicit written consent. A safety-critical application is an application where a failure may reasonably be expected to endanger or cause loss of life, inflict
+      bodily harm or damage property. The applicant shall indemnify and hold harmless RECOM, its affiliated companies and its representatives against any damage claims in connection with the unauthorized use of RECOM
+                                                                                               products in such safety-critical applications.
+
+www.recom-power.com                                                                                         REV.: 13/2023                                                                                                         MED-7
+

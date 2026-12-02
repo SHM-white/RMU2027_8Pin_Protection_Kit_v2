@@ -1,0 +1,139 @@
+=== PAGE 4 ===
+REM10 系列直流/直流转换器。规格均在环境温度 Ta = 25°C、标称输入电压、满载且预热完成后测得。
+REM10 Series DC/DC Converter. Specifications (measured @ Ta = 25°C, nominal input voltage, full load and after warm-up).
+
+热计算。
+Thermal Calculation.
+
+设定效率 = 满载效率 × 效率系数；内部损耗 = 设定输出功率 / 设定效率 − 设定输出功率；温升 = 热阻 × 内部损耗；环境温度 = 外壳底板温度 − 温升。
+ηset = ηfull load × fη; Pdiss = Pout set / ηset − Pout set; Tover = Rth × Pdiss; Tamb = Tcase − Tover.
+
+Tcase：底板温度 [°C]；Tover：损耗造成的温升 [°C]；Tamb：环境温度 [°C]；Pout nom.：标称输出功率 [W]；Pout set：设定输出功率 [W]；Pdiss：内部损耗 [W]；Rth：热阻 [K/W]；ηset：设定效率 [%]；ηfull load：满载效率 [%]；fη：效率系数（无量纲）。
+Tcase = baseplate temperature [°C]; Tover = temperature losses [°C]; Tamb = ambient temperature [°C]; Pout nom. = nominal output power [W]; Pout set = output power set [W]; Pdiss = internal losses [W]; Rth = thermal impedance [K/W]; ηset = efficiency set [%]; ηfull load = efficiency @ full load [%]; fη = efficiency factor [].
+
+满载效率交叉表（%）：表格按输入电压及输出型号列出效率。源表的全部数值见本页原图。原表 12D、5 V 栏印为“855”，请以制造商原始文件核对。
+Efficiency Crosstable (%) @ full Load: efficiency by Input Voltage and Output Voltage. See the original page for all values. The original 12D / 5 V cell reads “855”.
+
+效率系数与负载的关系：横轴为负载（%），纵轴为效率系数。
+Efficiency Factor vs. Load: horizontal axis Load (%); vertical axis Efficiency Factor.
+
+计算示例：对于输入电压为 12 V、负载为 50% 的 REM10-1212D，最高环境工作温度是多少？
+Practical Example: Take the REM10-1212D with 12 V Input Voltage, 50% load. What is the maximum ambient operating temperature?
+
+Tcase = 105°C；Pout nom. = 10 W；Pout set = 10 × 0.5 = 5 W；Rth = 18 K/W；满载效率 = 89%（交叉表）；效率系数 = 0.991（曲线图）。
+Tcase = 105°C; Pout nom. = 10 W; Pout set = 10 × 0.5 = 5 W; Rth = 18 K/W; ηfull load = 89% (Crosstable); fη = 0.991 (Graph).
+
+设定效率 = 89 × 0.991 = 88.19%；内部损耗 = 5 / 0.882 − 5 = 0.67 W；温升 = 18 × 0.67 = +12.1°C；环境温度 = 105 − 12.1 = +92.9°C。
+ηset = 89 × 0.991 = 88.19%; Pdiss = 5 / 0.882 − 5 = 0.67 W; Tover = 18 × 0.67 = +12.1°C; Tamb = 105 − 12.1 = +92.9°C.
+
+安全与认证。安全证书类型、报告/档案编号及标准如下。
+SAFETY AND CERTIFICATIONS. Certificate Type (Safety), Report / File Number, Standard.
+
+医用电气设备安全和基本性能通用要求：E314885-A6-CB-1；CAN/CSA-C22.2 No. 60601-1:08；ANSI/AAMI ES60601-1:2005。
+Medical Electric Equipment, General Requirements for Safety and Essential Performance: E314885-A6-CB-1; CAN/CSA-C22.2 No. 60601-1:08; ANSI/AAMI ES60601-1:2005.
+
+医用电气设备安全和基本性能通用要求（CB 体系）：E314885-A6-CB-1；IEC60601-1:2005 + C2:2007 第 3 版；EN60601-1:2006。
+Medical Electric Equipment, General Requirements for Safety and Essential Performance (CB Scheme): E314885-A6-CB-1; IEC60601-1:2005 + C2:2007 3rd Edition; EN60601-1:2006.
+
+EAC：RU-AT.49.09571；TP TC 004/2011。RoHS2：RoHS-2011/65/EU + AM-2015/863。
+EAC: RU-AT.49.09571; TP TC 004/2011. RoHS2: RoHS-2011/65/EU + AM-2015/863.
+
+续见下一页。版本：13/2023；MED-4。
+continued on next page. REV.: 13/2023; MED-4.
+
+=== PAGE 5 ===
+REM10 系列直流/直流转换器。规格均在环境温度 Ta = 25°C、标称输入电压、满载且预热完成后测得。
+REM10 Series DC/DC Converter. Specifications (measured @ Ta = 25°C, nominal input voltage, full load and after warm-up).
+
+其他认证类型、条件和标准/判据。
+Certificate Type (Others), Conditions, Standard / Criterion.
+
+医用电气设备第 1-2 部分：基本安全和基本性能的通用要求；并列标准：电磁兼容性要求和试验。标准：EN60601-1-2:2015。
+Medical electrical equipment - Part 1-2: General requirements for basic safety and essential performance - Collateral standard: Electromagnetic compatibility - Requirements and tests. EN60601-1-2:2015.
+
+工业、科学和医疗设备射频骚扰特性限值和测量方法（注 7）：EN55011:2009 + A1:2010，A 类和 B 类。
+Industrial, scientific and medical equipment - Radio frequency disturbance characteristics - Limits and methods of measurement (7): EN55011:2009 + A1:2010 Class A & B.
+
+静电放电抗扰度试验：空气放电 ±15 kV；接触放电 ±8 kV；EN61000-4-2:2008。
+ESD Electrostatic discharge immunity test: Air ±15 kV; Contact ±8 kV; EN61000-4-2:2008.
+
+射频电磁场辐射抗扰度试验：10 V/m（80–2500 MHz）、27 V/m（385 MHz）、28 V/m（450 MHz）；EN61000-4-3:2006 + A2:2010。
+Radiated, radio-frequency, electromagnetic field immunity test: 10 V/m (80-2500 MHz), 27 V/m (385 MHz), 28 V/m (450 MHz); EN61000-4-3:2006 + A2:2010.
+
+电快速瞬变脉冲群抗扰度（注 6）：直流端口 ±2 kV；EN61000-4-4:2012。浪涌抗扰度（注 6）：直流端口 ±2 kV；EN61000-4-5:2005。
+Fast Transient and Burst Immunity (6): DC Port ±2 kV; EN61000-4-4:2012. Surge Immunity (6): DC Port ±2 kV; EN61000-4-5:2005.
+
+射频场感应的传导骚扰抗扰度：6 Vr.m.s；EN61000-4-6:2013。工频磁场：30 A/m；EN61000-4-8:2009。
+Immunity to conducted disturbances, induced by radio-frequency fields: 6 Vr.m.s; EN61000-4-6:2013. Power Frequency Magnetic Field: 30 A/m; EN61000-4-8:2009.
+
+注 6：如果型号需满足 EN61000-4-4 和/或 EN61000-4-5，则需外接输入滤波电容。推荐元件：5 V 输入使用铝电解电容（Nippon Chemi-Con KY 系列，1000 µF/25 V）和并联连接的反向二极管（Vishay V10P45）；12 V、24 V 输入使用铝电解电容（Nippon Chemi-Con KY 系列，470 µF/50 V）；48 V 输入使用铝电解电容（Nippon Chemi-Con KY 系列，330 µF/100 V）。
+Note 6: An external input filter capacitor is required if the model has to meet EN61000-4-4 or/and EN61000-4-5. Recommended components: 5Vin aluminum capacitor (Nippon Chemi-Con KY series, 1000 µF/25 V) and a reverse diode (Vishay V10P45) to connect in parallel; 12Vin, 24Vin aluminum capacitor (Nippon Chemi-Con KY series, 470 µF/50 V); 48Vin aluminum capacitor (Nippon Chemi-Con KY series, 330 µF/100 V).
+
+注 7：整个 REM10 系列无需外部滤波器即可满足 EMI A 类要求；只有使用外部元件才能满足 B 类要求。
+Note 7: The whole REM10 series can meet EMI Class A with no external filter. And Class B only with external components.
+
+B 类 EMC 滤波器建议（注 8）。原图显示 C1、C2、C3、L1、L2 及其连接。
+EMC Filter Suggestion for Class B (8). The original diagram shows C1, C2, C3, L1, L2 and their connections.
+
+REM10-05xxS_D：C1 不适用；C2 和 C3 各为 22 µF/16 V MLCC；L1 为 3.3 µH、3.3 A 贴片电感；L2 为 52 µH 共模扼流圈。
+REM10-05xxS_D: C1 N/A; C2 22 µF/16 V MLCC; C3 22 µF/16 V MLCC; L1 3.3 µH, 3.3 A SMD Inductor; L2 52 µH CMC.
+
+REM10-12xxS_D 与 REM10-24xxS_D(/W)：C1 和 C2 各为 4.7 µF/50 V MLCC；C3 不适用；L1 为 10 µH、2.3 A 贴片电感；L2 为 175 µH 共模扼流圈。
+REM10-12xxS_D and REM10-24xxS_D(/W): C1 4.7 µF/50 V MLCC; C2 4.7 µF/50 V MLCC; C3 N/A; L1 10 µH, 2.3 A SMD Inductor; L2 175 µH CMC.
+
+REM10-48xxS_D(/W)：C1 为 1 µF/100 V MLCC；C2 为 4.7 µF/100 V MLCC；C3 不适用；L1 为 10 µH、2.3 A 贴片电感；L2 为 419 µH 共模扼流圈。
+REM10-48xxS_D(/W): C1 1 µF/100 V MLCC; C2 4.7 µF/100 V MLCC; C3 N/A; L1 10 µH, 2.3 A SMD Inductor; L2 419 µH CMC.
+
+注 8：可根据客户应用调整元件值。
+Note 8: The component values can be adapted according to customer’s application.
+
+尺寸和物理特性。材料：外壳为不导电黑色塑料（UL94-V2），PCB 为 FR4（UL94-V1），灌封材料为硅胶（UL94-V0）。尺寸（长 × 宽 × 高）：31.80 × 20.30 × 10.40 mm；重量：14 g。
+DIMENSION and PHYSICAL CHARACTERISTICS. Material: case non-conductive black plastic (UL94-V2); PCB FR4 (UL94-V1); potting silicone (UL94-V0). Dimension (LxWxH): 31.80 x 20.30 x 10.40 mm. Weight: 14 g.
+
+续见下一页。版本：13/2023；MED-5。
+continued on next page. REV.: 13/2023; MED-5.
+
+=== PAGE 6 ===
+REM10 系列直流/直流转换器。规格均在环境温度 Ta = 25°C、标称输入电压、满载且预热完成后测得。
+REM10 Series DC/DC Converter. Specifications (measured @ Ta = 25°C, nominal input voltage, full load and after warm-up).
+
+尺寸图（mm）。“A”引脚排列（标准）；凸印标志；推荐封装焊盘图；底视图；顶视图；限制区域。图中尺寸及孔位见原图。
+Dimension Drawing (mm). “A” Pinning (Standard); embossed logo; Recommended Footprint Details; Bottom View; Top View; restricted area. See original diagram for dimensions and hole locations.
+
+A 型引脚连接（引脚号：单路 / 双路）：1：CTRL* / CTRL*；2：−Vin / −Vin；11：NC / −Vout；14：+Vout / +Vout；16：−Vout / Com；22：+Vin / +Vin；23：+Vin / +Vin。
+“A” Pin Connections (Pin #: Single / Dual): 1: CTRL* / CTRL*; 2: −Vin / −Vin; 11: NC / −Vout; 14: +Vout / +Vout; 16: −Vout / Com; 22: +Vin / +Vin; 23: +Vin / +Vin.
+
+* 如果未选择 CTRL 选项，则无引脚 1。NC = 不连接。公差：xx.x = ±0.5 mm；xx.xx = ±0.25 mm。
+* If the CTRL option is not chosen, Pin 1 will be absent. NC = not connected. Tolerance: xx.x = ±0.5 mm; xx.xx = ±0.25 mm.
+
+若需满足 IEC60601-1 的 2MOPP 要求，初级和次级电路之间的电气间隙和爬电距离均至少为 8 mm。若要求 2MOPP，该区域内不得布置铜走线和/或元件。
+A minimum of 8 mm clearance and creepage is required between primary and secondary circuit to meet 2MOPP under IEC60601-1. No copper traces and/or components are allowed in this area if 2MOPP is required.
+
+“C”引脚排列；凸印标志；推荐封装焊盘图；底视图；顶视图；限制区域。图中尺寸及孔位见原图。
+“C” Pinning; embossed logo; Recommended Footprint Details; Bottom View; Top View; restricted area. See original diagram for dimensions and hole locations.
+
+C 型引脚连接（引脚号：单路 / 双路）：1：+Vin / +Vin；11：无引脚 / Com；12：−Vout / 无引脚；13：+Vout / −Vout；15：无引脚 / +Vout；23：−Vin / −Vin；24：−Vin / −Vin。
+“C” Pin Connections (Pin #: Single / Dual): 1: +Vin / +Vin; 11: No Pin / Com; 12: −Vout / No Pin; 13: +Vout / −Vout; 15: No Pin / +Vout; 23: −Vin / −Vin; 24: −Vin / −Vin.
+
+公差：xx.x = ±0.5 mm；xx.xx = ±0.25 mm。若需满足 IEC60601-1 的 2MOPP 要求，初级和次级电路之间的电气间隙和爬电距离均至少为 8 mm。若要求 2MOPP，该区域内不得布置铜走线和/或元件。
+Tolerance: xx.x = ±0.5 mm; xx.xx = ±0.25 mm. A minimum of 8 mm clearance and creepage is required between primary and secondary circuit to meet 2MOPP under IEC60601-1. No copper traces and/or components are allowed in this area if 2MOPP is required.
+
+版本：13/2023；MED-6。
+REV.: 13/2023; MED-6.
+
+=== PAGE 7 ===
+REM10 系列直流/直流转换器。规格均在环境温度 Ta = 25°C、标称输入电压、满载且预热完成后测得。
+REM10 Series DC/DC Converter. Specifications (measured @ Ta = 25°C, nominal input voltage, full load and after warm-up).
+
+包装信息。管装尺寸（长 × 宽 × 高）：255 × 21.8 × 16.5 mm；包装数量：7 件；存储温度范围：−55°C 至 +125°C；存储湿度（无凝露）：最大 5% 至 95% RH。
+PACKAGING INFORMATION. Packaging Dimension (LxWxH), tube: 255 x 21.8 x 16.5 mm. Packaging Quantity: 7 pcs. Storage Temperature Range: −55°C to +125°C. Storage Humidity, non-condensing: 5% to 95% RH max.
+
+管装尺寸图（mm）。图中的尺寸及公差见原图。
+Tube Dimension Drawing (mm). See the original drawing for dimensions and tolerances.
+
+产品信息及规格可能在未事先书面通知的情况下更改。产品为各种应用而设计，其适用性由每位客户自行负责。未经 RECOM 明确书面同意，不得将产品用于安全关键型应用。安全关键型应用指失效可合理预见会危及或造成生命损失、人身伤害或财产损害的应用。对于因未经授权在此类安全关键型应用中使用 RECOM 产品而产生的任何损害索赔，申请方应赔偿 RECOM、其关联公司及其代表并使其免受损害。
+The product information and specifications may be subject to changes even without prior written notice. The product has been designed for various applications; its suitability lies in the responsibility of each customer. The products are not authorized for use in safety-critical applications without RECOM’s explicit written consent. A safety-critical application is an application where a failure may reasonably be expected to endanger or cause loss of life, inflict bodily harm or damage property. The applicant shall indemnify and hold harmless RECOM, its affiliated companies and its representatives against any damage claims in connection with the unauthorized use of RECOM products in such safety-critical applications.
+
+版本：13/2023；MED-7。
+REV.: 13/2023; MED-7.
+

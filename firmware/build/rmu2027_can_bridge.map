@@ -1,0 +1,364 @@
+
+Discarded input sections
+
+ .group         0x00000000        0xc build/startup_stm32f105xb.o
+ .group         0x00000000        0xc build/startup_stm32f105xb.o
+ .group         0x00000000        0xc build/startup_stm32f105xb.o
+ .group         0x00000000        0xc build/startup_stm32f105xb.o
+ .group         0x00000000        0xc build/startup_stm32f105xb.o
+ .group         0x00000000        0xc build/startup_stm32f105xb.o
+ .group         0x00000000        0xc build/startup_stm32f105xb.o
+ .group         0x00000000        0xc build/startup_stm32f105xb.o
+ .group         0x00000000        0xc build/startup_stm32f105xb.o
+ .text          0x00000000        0x0 build/startup_stm32f105xb.o
+ .data          0x00000000        0x0 build/startup_stm32f105xb.o
+ .bss           0x00000000        0x0 build/startup_stm32f105xb.o
+ .text.SystemInit
+                0x00000000        0x2 build/startup_stm32f105xb.o
+ .text.memcpy   0x00000000       0x12 build/startup_stm32f105xb.o
+ .comment       0x00000000       0x27 build/startup_stm32f105xb.o
+ .group         0x00000000        0xc build/bridge_core.o
+ .group         0x00000000        0xc build/bridge_core.o
+ .group         0x00000000        0xc build/bridge_core.o
+ .group         0x00000000        0xc build/bridge_core.o
+ .group         0x00000000        0xc build/bridge_core.o
+ .group         0x00000000        0xc build/bridge_core.o
+ .group         0x00000000        0xc build/bridge_core.o
+ .group         0x00000000        0xc build/bridge_core.o
+ .group         0x00000000        0xc build/bridge_core.o
+ .text          0x00000000        0x0 build/bridge_core.o
+ .data          0x00000000        0x0 build/bridge_core.o
+ .bss           0x00000000        0x0 build/bridge_core.o
+ .debug_macro   0x00000000      0xacc build/bridge_core.o
+ .debug_macro   0x00000000      0x34e build/bridge_core.o
+ .debug_macro   0x00000000       0x22 build/bridge_core.o
+ .debug_macro   0x00000000       0x1c build/bridge_core.o
+ .debug_macro   0x00000000       0x22 build/bridge_core.o
+ .debug_macro   0x00000000       0xdf build/bridge_core.o
+ .debug_macro   0x00000000      0xd15 build/bridge_core.o
+ .debug_macro   0x00000000    0x14912 build/bridge_core.o
+ .comment       0x00000000       0x27 build/bridge_core.o
+ .group         0x00000000        0xc build/main.o
+ .group         0x00000000        0xc build/main.o
+ .group         0x00000000        0xc build/main.o
+ .group         0x00000000        0xc build/main.o
+ .group         0x00000000        0xc build/main.o
+ .group         0x00000000        0xc build/main.o
+ .group         0x00000000        0xc build/main.o
+ .group         0x00000000        0xc build/main.o
+ .group         0x00000000        0xc build/main.o
+ .text          0x00000000        0x0 build/main.o
+ .data          0x00000000        0x0 build/main.o
+ .bss           0x00000000        0x0 build/main.o
+ .debug_macro   0x00000000      0xacc build/main.o
+ .debug_macro   0x00000000      0x34e build/main.o
+ .debug_macro   0x00000000       0x7c build/main.o
+ .debug_macro   0x00000000       0x22 build/main.o
+ .debug_macro   0x00000000       0x1c build/main.o
+ .debug_macro   0x00000000       0x22 build/main.o
+ .debug_macro   0x00000000       0xdf build/main.o
+ .debug_macro   0x00000000      0xd15 build/main.o
+ .debug_macro   0x00000000    0x14912 build/main.o
+ .comment       0x00000000       0x27 build/main.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x08000000         0x00020000         xr
+RAM              0x20000000         0x00010000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD build/startup_stm32f105xb.o
+LOAD build/bridge_core.o
+LOAD build/main.o
+LOAD /usr/lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/libgcc.a
+                0x20010000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+                0x00000800                        _Min_Stack_Size = 0x800
+
+.isr_vector     0x08000000      0x150
+                0x08000000                        . = ALIGN (0x4)
+ *(.isr_vector)
+ .isr_vector    0x08000000      0x150 build/startup_stm32f105xb.o
+                0x08000000                g_pfnVectors
+                0x08000150                        . = ALIGN (0x4)
+
+.text           0x08000150      0x93c
+                0x08000150                        . = ALIGN (0x4)
+ *(.text)
+ *(.text*)
+ .text.Default_Handler
+                0x08000150        0x4 build/startup_stm32f105xb.o
+                0x08000150                RTC_Alarm_IRQHandler
+                0x08000150                EXTI2_IRQHandler
+                0x08000150                DebugMon_Handler
+                0x08000150                TIM1_CC_IRQHandler
+                0x08000150                HardFault_Handler
+                0x08000150                TIM6_IRQHandler
+                0x08000150                PVD_IRQHandler
+                0x08000150                PendSV_Handler
+                0x08000150                NMI_Handler
+                0x08000150                CAN2_RX1_IRQHandler
+                0x08000150                EXTI3_IRQHandler
+                0x08000150                EXTI0_IRQHandler
+                0x08000150                I2C2_EV_IRQHandler
+                0x08000150                UsageFault_Handler
+                0x08000150                CAN2_SCE_IRQHandler
+                0x08000150                ADC1_2_IRQHandler
+                0x08000150                SPI1_IRQHandler
+                0x08000150                TAMPER_IRQHandler
+                0x08000150                DMA2_Channel2_IRQHandler
+                0x08000150                DMA1_Channel4_IRQHandler
+                0x08000150                USART3_IRQHandler
+                0x08000150                RTC_IRQHandler
+                0x08000150                DMA1_Channel7_IRQHandler
+                0x08000150                CAN1_RX1_IRQHandler
+                0x08000150                UART5_IRQHandler
+                0x08000150                TIM4_IRQHandler
+                0x08000150                DMA2_Channel1_IRQHandler
+                0x08000150                I2C1_EV_IRQHandler
+                0x08000150                DMA1_Channel6_IRQHandler
+                0x08000150                UART4_IRQHandler
+                0x08000150                DMA2_Channel4_IRQHandler
+                0x08000150                TIM3_IRQHandler
+                0x08000150                RCC_IRQHandler
+                0x08000150                TIM1_TRG_COM_IRQHandler
+                0x08000150                DMA1_Channel1_IRQHandler
+                0x08000150                Default_Handler
+                0x08000150                EXTI15_10_IRQHandler
+                0x08000150                TIM7_IRQHandler
+                0x08000150                TIM5_IRQHandler
+                0x08000150                EXTI9_5_IRQHandler
+                0x08000150                SPI2_IRQHandler
+                0x08000150                MemManage_Handler
+                0x08000150                SVC_Handler
+                0x08000150                DMA2_Channel5_IRQHandler
+                0x08000150                DMA1_Channel5_IRQHandler
+                0x08000150                EXTI4_IRQHandler
+                0x08000150                DMA1_Channel3_IRQHandler
+                0x08000150                TIM1_UP_IRQHandler
+                0x08000150                WWDG_IRQHandler
+                0x08000150                TIM2_IRQHandler
+                0x08000150                OTG_FS_WKUP_IRQHandler
+                0x08000150                TIM1_BRK_IRQHandler
+                0x08000150                EXTI1_IRQHandler
+                0x08000150                USART2_IRQHandler
+                0x08000150                I2C2_ER_IRQHandler
+                0x08000150                DMA1_Channel2_IRQHandler
+                0x08000150                CAN1_SCE_IRQHandler
+                0x08000150                FLASH_IRQHandler
+                0x08000150                BusFault_Handler
+                0x08000150                USART1_IRQHandler
+                0x08000150                OTG_FS_IRQHandler
+                0x08000150                SPI3_IRQHandler
+                0x08000150                I2C1_ER_IRQHandler
+                0x08000150                DMA2_Channel3_IRQHandler
+ .text.Reset_Handler
+                0x08000154       0x44 build/startup_stm32f105xb.o
+                0x08000154                Reset_Handler
+ .text.memset   0x08000198       0x12 build/startup_stm32f105xb.o
+                0x08000198                memset
+ .text.bxcan_enter_init
+                0x080001aa       0x2c build/bridge_core.o
+ *fill*         0x080001d6        0x2 
+ .text.try_load_one_mailbox_locked
+                0x080001d8       0x74 build/bridge_core.o
+ .text.pump_tx_locked
+                0x0800024c       0x36 build/bridge_core.o
+ *fill*         0x08000282        0x2 
+ .text.port_housekeeping_1ms
+                0x08000284      0x198 build/bridge_core.o
+ .text.bridge_init_state
+                0x0800041c       0x50 build/bridge_core.o
+                0x0800041c                bridge_init_state
+ .text.bridge_can_hw_init_pair
+                0x0800046c      0x100 build/bridge_core.o
+                0x0800046c                bridge_can_hw_init_pair
+ .text.bridge_enqueue_and_kick
+                0x0800056c       0xb0 build/bridge_core.o
+                0x0800056c                bridge_enqueue_and_kick
+ .text.bridge_on_rx0_isr
+                0x0800061c       0x7e build/bridge_core.o
+                0x0800061c                bridge_on_rx0_isr
+ *fill*         0x0800069a        0x2 
+ .text.bridge_on_tx_isr
+                0x0800069c       0xb8 build/bridge_core.o
+                0x0800069c                bridge_on_tx_isr
+ .text.bridge_housekeeping_1ms
+                0x08000754       0x1e build/bridge_core.o
+                0x08000754                bridge_housekeeping_1ms
+ *fill*         0x08000772        0x2 
+ .text.wait_flag_set.constprop.0
+                0x08000774       0x24 build/main.o
+ .text.SysTick_Handler
+                0x08000798       0x10 build/main.o
+                0x08000798                SysTick_Handler
+ .text.CAN1_RX0_IRQHandler
+                0x080007a8       0x14 build/main.o
+                0x080007a8                CAN1_RX0_IRQHandler
+ .text.CAN1_TX_IRQHandler
+                0x080007bc       0x14 build/main.o
+                0x080007bc                CAN1_TX_IRQHandler
+ .text.CAN2_RX0_IRQHandler
+                0x080007d0       0x14 build/main.o
+                0x080007d0                CAN2_RX0_IRQHandler
+ .text.CAN2_TX_IRQHandler
+                0x080007e4       0x14 build/main.o
+                0x080007e4                CAN2_TX_IRQHandler
+ .text.startup.main
+                0x080007f8      0x264 build/main.o
+                0x080007f8                main
+ *(.rodata)
+ *(.rodata*)
+ .rodata.k_abrq_mask
+                0x08000a5c        0xc build/bridge_core.o
+ .rodata.k_txok_mask
+                0x08000a68        0xc build/bridge_core.o
+ .rodata.k_rqcp_mask
+                0x08000a74        0xc build/bridge_core.o
+ .rodata.k_tme_mask
+                0x08000a80        0xc build/bridge_core.o
+                0x08000a8c                        . = ALIGN (0x4)
+                0x08000a8c                        _etext = .
+                0x08000a8c                        _sidata = LOADADDR (.data)
+
+.glue_7         0x08000a8c        0x0
+ .glue_7        0x08000a8c        0x0 linker stubs
+
+.glue_7t        0x08000a8c        0x0
+ .glue_7t       0x08000a8c        0x0 linker stubs
+
+.vfp11_veneer   0x08000a8c        0x0
+ .vfp11_veneer  0x08000a8c        0x0 linker stubs
+
+.v4_bx          0x08000a8c        0x0
+ .v4_bx         0x08000a8c        0x0 linker stubs
+
+.iplt           0x08000a8c        0x0
+ .iplt          0x08000a8c        0x0 build/startup_stm32f105xb.o
+
+.rel.dyn        0x08000a8c        0x0
+ .rel.iplt      0x08000a8c        0x0 build/startup_stm32f105xb.o
+
+.data           0x20000000        0x4 load address 0x08000a8c
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.data)
+ *(.data*)
+ .data.SystemCoreClock
+                0x20000000        0x4 build/startup_stm32f105xb.o
+                0x20000000                SystemCoreClock
+                0x20000004                        . = ALIGN (0x4)
+                0x20000004                        _edata = .
+
+.igot.plt       0x20000004        0x0 load address 0x08000a90
+ .igot.plt      0x20000004        0x0 build/startup_stm32f105xb.o
+
+.bss            0x20000004      0xae0 load address 0x08000a90
+                0x20000004                        . = ALIGN (0x4)
+                0x20000004                        _sbss = .
+                0x20000004                        __bss_start__ = _sbss
+ *(.bss)
+ *(.bss*)
+ .bss.g_tick_ms
+                0x20000004        0x4 build/main.o
+ .bss.g_bridge  0x20000008      0xa4c build/main.o
+ .bss.g_bridge_diag
+                0x20000a54       0x90 build/main.o
+                0x20000a54                g_bridge_diag
+ *(COMMON)
+                0x20000ae4                        . = ALIGN (0x4)
+                0x20000ae4                        _ebss = .
+                0x20000ae4                        __bss_end__ = _ebss
+
+._user_stack    0x20000ae4      0x804 load address 0x08000a90
+                0x20000ae8                        . = ALIGN (0x8)
+ *fill*         0x20000ae4        0x4 
+                0x200012e8                        . = (. + _Min_Stack_Size)
+ *fill*         0x20000ae8      0x800 
+                0x200012e8                        . = ALIGN (0x8)
+                0x00000001                        ASSERT (((ORIGIN (RAM) + LENGTH (RAM)) >= .), Error: RAM overflow including minimum stack)
+
+/DISCARD/
+ *(.ARM.exidx*)
+ *(.ARM.extab*)
+ *(.comment)
+OUTPUT(build/rmu2027_can_bridge.elf elf32-littlearm)
+LOAD linker stubs
+
+.ARM.attributes
+                0x00000000       0x2d
+ .ARM.attributes
+                0x00000000       0x2d build/startup_stm32f105xb.o
+ .ARM.attributes
+                0x0000002d       0x2d build/bridge_core.o
+ .ARM.attributes
+                0x0000005a       0x2d build/main.o
+
+.debug_info     0x00000000     0x2cba
+ .debug_info    0x00000000      0x2c6 build/startup_stm32f105xb.o
+ .debug_info    0x000002c6     0x1401 build/bridge_core.o
+ .debug_info    0x000016c7     0x15f3 build/main.o
+
+.debug_abbrev   0x00000000      0xa26
+ .debug_abbrev  0x00000000      0x18e build/startup_stm32f105xb.o
+ .debug_abbrev  0x0000018e      0x4c0 build/bridge_core.o
+ .debug_abbrev  0x0000064e      0x3d8 build/main.o
+
+.debug_loclists
+                0x00000000      0xe2f
+ .debug_loclists
+                0x00000000       0xfb build/startup_stm32f105xb.o
+ .debug_loclists
+                0x000000fb      0xa5f build/bridge_core.o
+ .debug_loclists
+                0x00000b5a      0x2d5 build/main.o
+
+.debug_aranges  0x00000000       0xf8
+ .debug_aranges
+                0x00000000       0x40 build/startup_stm32f105xb.o
+ .debug_aranges
+                0x00000040       0x68 build/bridge_core.o
+ .debug_aranges
+                0x000000a8       0x50 build/main.o
+
+.debug_rnglists
+                0x00000000      0x1fd
+ .debug_rnglists
+                0x00000000       0x46 build/startup_stm32f105xb.o
+ .debug_rnglists
+                0x00000046      0x108 build/bridge_core.o
+ .debug_rnglists
+                0x0000014e       0xaf build/main.o
+
+.debug_macro    0x00000000    0x168ed
+ .debug_macro   0x00000000       0x6d build/startup_stm32f105xb.o
+ .debug_macro   0x0000006d      0xacc build/startup_stm32f105xb.o
+ .debug_macro   0x00000b39      0x190 build/startup_stm32f105xb.o
+ .debug_macro   0x00000cc9      0x34e build/startup_stm32f105xb.o
+ .debug_macro   0x00001017       0x22 build/startup_stm32f105xb.o
+ .debug_macro   0x00001039       0x1c build/startup_stm32f105xb.o
+ .debug_macro   0x00001055       0x22 build/startup_stm32f105xb.o
+ .debug_macro   0x00001077       0xdf build/startup_stm32f105xb.o
+ .debug_macro   0x00001156      0xd15 build/startup_stm32f105xb.o
+ .debug_macro   0x00001e6b    0x14912 build/startup_stm32f105xb.o
+ .debug_macro   0x0001677d       0x7d build/bridge_core.o
+ .debug_macro   0x000167fa       0x7c build/bridge_core.o
+ .debug_macro   0x00016876       0x77 build/main.o
+
+.debug_line     0x00000000     0x1499
+ .debug_line    0x00000000      0x1fe build/startup_stm32f105xb.o
+ .debug_line    0x000001fe      0xc34 build/bridge_core.o
+ .debug_line    0x00000e32      0x667 build/main.o
+
+.debug_str      0x00000000    0x79cf8
+ .debug_str     0x00000000    0x79cf8 build/startup_stm32f105xb.o
+                              0x79211 (size before relaxing)
+ .debug_str     0x00079cf8    0x79635 build/bridge_core.o
+ .debug_str     0x00079cf8    0x79a89 build/main.o
+
+.debug_frame    0x00000000      0x268
+ .debug_frame   0x00000000       0x70 build/startup_stm32f105xb.o
+ .debug_frame   0x00000070      0x16c build/bridge_core.o
+ .debug_frame   0x000001dc       0x8c build/main.o

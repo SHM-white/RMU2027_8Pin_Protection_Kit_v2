@@ -1,0 +1,35 @@
+【第1页】
+SMBJ 系列瞬态电压抑制二极管。 / SMBJ Transient Voltage Suppressor Diode Series.
+特点：符合 RoHS 指令*；表面贴装 SMB 封装；反向截止电压：5 至 495 V；耗散功率：600 W。 / Features: RoHS compliant*; Surface Mount SMB package; Standoff Voltage: 5 to 495 volts; Power Dissipation: 600 watts.
+应用：IEC 61000-4-2 静电放电（最低 4 级）；IEC 61000-4-4 电快速瞬变；IEC 61000-4-5 浪涌。 / Applications: IEC 61000-4-2 ESD (Min. Level 4); IEC 61000-4-4 EFT; IEC 61000-4-5 Surge.
+一般信息。 / General Information.
+便携式通信、计算和视频设备市场对半导体行业提出了开发更小型电子元件的要求。 / The markets of portable communications, computing and video equipment are challenging the semiconductor industry to develop increasingly smaller electronic components.
+Bourns 提供紧凑型 DO-214AA（SMB）芯片封装的瞬态电压抑制二极管，适用于浪涌和静电放电保护。该系列的反向工作峰值电压可选范围为 5 V 至 495 V，击穿电压最高达 550 V。从 0 V 升至最小击穿电压时，单向器件的典型快速响应时间小于 1.0 ps，双向器件小于 5.0 ps。 / Bourns offers Transient Voltage Suppressor Diodes for surge and ESD protection applications, in compact chip package DO-214AA (SMB) size format. The Transient Voltage Suppressor series offers a choice of Working Peak Reverse Voltage from 5 V up to 495 V and Breakdown Voltage up to 550 V. Typical fast response times are less than 1.0 picosecond for unidirectional devices and less than 5.0 picoseconds for bidirectional devices from 0 V to Minimum Breakdown Voltage.
+Bourns® 芯片二极管符合 JEDEC 标准，可用标准贴装设备方便地处理，其扁平结构可最大限度降低滚动。 / Bourns® Chip Diodes conform to JEDEC standards, are easy to handle with standard pick and place equipment and the flat configuration minimizes roll away.
+其他信息：点击链接获取产品选型、技术资料库、库存、样品和联系方式。机构认可：UL，档案编号 E153537。 / Additional Information: Click these links for more information: Product Selector, Technical Library, Inventory, Samples, Contact. Agency Recognition: UL, File Number E153537.
+电气特性（除非另有说明，TA = 25 °C）：参数／符号／数值／单位。 / Electrical Characteristics (@ TA = 25 °C Unless Otherwise Noted): Parameter / Symbol / Value / Unit.
+最小峰值脉冲耗散功率（TP = 1 ms）（注 1、2）：PPK，600 W。 / Minimum Peak Pulse Power Dissipation (TP = 1 ms) (Note 1,2): PPK, 600 watts.
+峰值正向浪涌电流，额定负载上叠加 8.3 ms 单个半正弦波（JEDEC 方法）（注 3）：IFSM，100 A。 / Peak Forward Surge Current, 8.3 ms Single Half Sine Wave Superimposed on Rated Load (JEDEC Method) (Note 3): IFSM, 100 amps.
+稳态耗散功率（TL = 75 °C）：PM(AV)，5.0 W。 / Steady State Power Dissipation @ TL = 75 °C: PM(AV), 5.0 watts.
+最大瞬时正向电压（IPP = 50 A，仅限单向器件）：SMBJ5.0A 至 SMBJ90A，VF = 3.5 V；SMBJ100A 至 SMBJ495A，VF = 5.0 V。 / Maximum Instantaneous Forward Voltage @ IPP = 50 A (For Unidirectional Units Only): SMBJ5.0A ~ SMBJ90A, VF = 3.5 V; SMBJ100A ~ SMBJ495A, VF = 5.0 V.
+工作温度范围 TJ：-55 至 +150 °C。储存温度范围 TSTG：-55 至 +150 °C。 / Operating Temperature Range TJ: -55 to +150 °C. Storage Temperature Range TSTG: -55 to +150 °C.
+注 1：非重复电流脉冲按脉冲波形图确定；TA 超过 25 °C 时，按脉冲降额曲线降额。 / 1. Non-repetitive current pulse, per Pulse Waveform graph and derated above TA = 25 °C per Pulse Derating Curve.
+注 2：结至引线热阻。 / 2. Thermal Resistance Junction to Lead.
+注 3：8.3 ms 单半正弦波占空比：每分钟最多 4 个脉冲（仅限单向器件）。 / 3. 8.3 ms Single Half-Sine Wave duty cycle = 4 pulses maximum per minute (unidirectional units only).
+订购方法示例 SMBJ 5.0 CA - H：SMBJ 表示 SMB/DO-214AA 封装；5.0 表示工作峰值反向电压 VRWM = 5.0 V；后缀 A 表示 5% 容差单向器件，CA 表示 5% 容差双向器件；卷盘后缀空白表示 13 英寸卷盘，-H 表示 7 英寸卷盘。 / How to Order, SMBJ 5.0 CA - H: Package SMBJ = SMB/DO-214AA; Working Peak Reverse Voltage 5.0 = 5.0 VRWM (Volts); Suffix A = 5 % Tolerance Unidirectional Device, CA = 5 % Tolerance Bidirectional Device; Reel (blank) = 13 inch reel, -H = 7 inch reel.
+亚太：电话 +886-2 2562-4117，邮箱 asiacus@bourns.com；欧洲、中东和非洲：电话 +36 88 885 877，邮箱 eurocus@bourns.com；美洲：电话 +1-951 781-5500，邮箱 americus@bourns.com；网址 www.bourns.com。 / Asia-Pacific: Tel: +886-2 2562-4117; Email: asiacus@bourns.com. EMEA: Tel: +36 88 885 877; Email: eurocus@bourns.com. The Americas: Tel: +1-951 781-5500; Email: americus@bourns.com. www.bourns.com.
+警告：癌症和生殖危害——www.P65Warnings.ca.gov。*RoHS 指令 2015/863（2015 年 3 月 31 日）及其附件。 / WARNING Cancer and Reproductive Harm - www.P65Warnings.ca.gov. *RoHS Directive 2015/863, Mar 31, 2015 and Annex.
+【第2页】
+电气特性（除非另有说明，TA = 25 °C）。 / Electrical Characteristics (@ TA = 25 °C Unless Otherwise Noted).
+表头：单向器件（型号、标记）；双向器件（型号、标记）；击穿电压 VBR（V，最小值、最大值，在测试电流 IT 下）；测试电流 IT（mA）；工作峰值反向电压 VRWM（V）；最大反向漏电流 IR（μA，VRWM 下）；10/1000 μs 下最大箝位电压 VC（V）与最大峰值脉冲电流 IPP（A）；8/20 μs 下最大箝位电压 VC（V）与最大峰值脉冲电流 IPP（A）。 / Table headings: Unidirectional Device (Part No., Marking); Bidirectional Device (Part No., Marking); Breakdown Voltage VBR (Volts), Min., Max. @ IT; IT (mA); Working Peak Reverse Voltage VRWM (V); Maximum Reverse Leakage IR (μA) @ VRWM; Maximum Clamping Voltage VC (V) @ IPP and Maximum Peak Pulse Current IPP (A), for 10/1000 μs and 8/20 μs.
+注 1：后缀“A”表示 5% 容差单向器件。 / 1. Suffix ‘A’ denotes a 5 % tolerance unidirectional device.
+注 2：后缀“CA”表示 5% 容差双向器件。 / 2. Suffix ‘CA’ denotes a 5 % tolerance bidirectional device.
+注 3：对于 VR 不大于 10 V 的双向器件，IR 限值加倍。 / 3. For bidirectional devices with a VR of 10 volts or less, the IR limit is double.
+【第3页】
+产品尺寸／推荐焊盘图形。 / Product Dimensions / Recommended Footprint.
+尺寸表：SMB（DO-214AA）；单位为毫米（括号内为英寸）。 / Dimension: SMB (DO-214AA); DIMENSIONS: MM (INCHES).
+推荐焊盘：A（最大）2.69（0.106）；B（最小）2.10（0.083）；C（最小）1.27（0.050）。 / Recommended Footprint: A (Max.) 2.69 (0.106); B (Min.) 2.10 (0.083); C (Min.) 1.27 (0.050).
+外形尺寸：A 4.06–4.57（0.160–0.180）；B 3.30–3.94（0.130–0.155）；C 1.95–2.20（0.077–0.087）；D 0.15–0.31（0.006–0.012）；E 5.21–5.59（0.205–0.220）；F 0.05–0.203（0.002–0.008）；G 2.13–2.44（0.084–0.096）；H 0.76–1.52（0.030–0.060）。 / Product dimensions: A 4.06–4.57 (0.160–0.180); B 3.30–3.94 (0.130–0.155); C 1.95–2.20 (0.077–0.087); D 0.15–0.31 (0.006–0.012); E 5.21–5.59 (0.205–0.220); F 0.05–0.203 (0.002–0.008); G 2.13–2.44 (0.084–0.096); H 0.76–1.52 (0.030–0.060).
+物理规格：外壳采用符合 UL 94V-0 等级的模塑塑料；极性：阴极色带表示单向器件，无阴极色带表示双向器件；重量 0.093 g。 / Physical Specifications: Case: Molded plastic per UL Class 94V-0; Polarity: Cathode band indicates unidirectional device; No cathode band indicates bidirectional device; Weight: 0.093 grams.
+【重复页脚】
+规格如有变更恕不另行通知。用户应验证器件在其具体应用中的实际性能。本文所述产品及本文档受本文档末页和 www.bourns.com/docs/legal/disclaimer.pdf 所载具体法律免责声明的约束。 / Specifications are subject to change without notice. Users should verify actual device performance in their specific applications. The products described herein and this document are subject to specific legal disclaimers as set forth on the last page of this document, and at www.bourns.com/docs/legal/disclaimer.pdf.

@@ -1,0 +1,89 @@
+=== PAGE 1 ===
+
+特点：适用于 250 VAC 工作电压的加强绝缘；电气间隙和爬电距离为 8 mm；输入至输出隔离耐压为 5 kVAC，提供 2MOPP（两重患者保护措施）；患者漏电流为 2 µA；采用行业标准引脚排列；2:1 和 4:1 宽输入范围。
+Features: Reinforced insulation for 250 VAC working voltage; clearance and creepage distance: 8 mm; 5 kVAC I/P to O/P 2MOPP isolation; 2 µA patient leakage current; industry standard pinout; 2:1 and 4:1 wide input range.
+
+REM10：10 W 稳压 DC/DC 转换器，DIP24 封装，2:1 与 4:1 输入，单路和双路输出。
+REM10: 10 Watt regulated DC/DC converter, DIP24, 2:1 & 4:1, single and dual output.
+
+说明：REM10 系列医用级稳压 DC/DC 转换器具有 5 kVAC / 1 分钟的加强绝缘和低至 2 µA 的漏电流，并通过 60601-1 第 3 版认证，适用于 250 VAC 连续工作电压。紧凑型 DIP24 封装提供稳压精度高的单路和双路输出，即使在空载条件下也是如此。输出具备短路和过载保护。转换器提供两种引脚排列选项，并可选配外部控制引脚，使待机功耗低至 12.5 mW。转换器完全通过 CB、IEC/EN 和 ANSI/AAMI 标准认证，并带有 UL 标志。
+Description: The REM10 series of medical grade regulated DC/DC converters features reinforced 5 kVAC/1 minute isolation with low 2 µA leakage and are 60601-1 3rd Ed. certified for 250 VAC continuous working. The compact DIP24 package offers tightly regulated single and dual outputs, even under no-load conditions. The outputs are short circuit and overload protected. The converters are available in two different pinning options and optionally with an external control pin for standby consumption as low as 12.5 mW. The converters are fully certified to CB, IEC/EN and ANSI/AAMI standards and carry UL mark.
+
+选型指南。各数值与型号逐项对应，见原页表格。列标题依次为：型号；输入电压范围 [VDC]；输出电压 [VDC]；输出电流 [mA]；典型效率 [%]；最大容性负载 [µF]。
+Selection Guide. For model-by-model values see the original table. Column headings: Part Number; Input Voltage Range [VDC]; Output Voltage [VDC]; Output Current [mA]; Efficiency typ. [%]; Max. Capacitive Load [µF].
+
+型号编号：REM10- __ __ __ __ / __ __；字段包括输出功率、输入电压（1）、输出电压、单路或双路、输入类型（2）、引脚排列（3）和“CTRL”选项（4）。
+Model Numbering: REM10- __ __ __ __ / __ __; Output Power, Input Voltage (1), Output Voltage, Single or Dual, Input Type (2), Pinning (3), “CTRL Option (4)”.
+
+注 1：对于 4:1 输入电压类型，添加“W”，参见注 2。2:1 标称输入电压代号：4.5–9 Vin 为“05”；9–18 Vin 为“12”；18–36 Vin 为“24”；36–75 Vin 为“48”。4:1 标称输入电压代号：9–36 Vin 为“24”；18–75 Vin 为“48”。
+Note 1: for 4:1 Input Voltage Type add “W”, see Note 2. 2:1 nominal Vin: xx = 4.5–9 Vin = “05”; xx = 9–18 Vin = “12”; xx = 18–36 Vin = “24”; xx = 36–75 Vin = “48”. 4:1 nominal Vin: xx = 9–36 Vin = “24”; xx = 18–75 Vin = “48”.
+
+注 2：标准 2:1 输入电压范围不加后缀；4:1 输入电压范围使用“W”后缀。
+Note 2: Blank for Standard 2:1 Input Voltage Range; “W” suffix for 4:1 Input Voltage Range.
+
+注 3：“A”后缀表示 A 型引脚排列；“C”后缀表示 C 型引脚排列。更多详情请参阅封装形式和引脚排列。
+Note 3: “A” suffix for A pinning; “C” suffix for C pinning, for more details refer to Package Style and Pinning.
+
+注 4：“CTRL”后缀表示控制引脚选项，仅适用于 A 型引脚排列；C 型引脚排列不提供此选项。
+Note 4: “CTRL” suffix for control pin option, for A pinning only, for C pinning not available.
+
+示例：REM10-0512D/A = 2:1 输入，4.5–9 Vin，±12 Vout，A 型引脚排列，无控制引脚；REM10-1215S/C = 2:1 输入，9–18 Vin，15 Vout，C 型引脚排列，无控制引脚；REM10-4815SW/A/CTRL = 4:1 输入，36–75 Vin，15 Vout，A 型引脚排列，带控制引脚；REM10-243.3SW/C = 4:1 输入，9–36 Vin，3.3 Vout，C 型引脚排列，无控制引脚。
+Examples: REM10-0512D/A = 2:1 Input, 4.5–9 Vin, ±12 Vout, pinout “A”, without control pin; REM10-1215S/C = 2:1 Input, 9–18 Vin, 15 Vout, pinout “C”, without control pin; REM10-4815SW/A/CTRL = 4:1 Input, 36–75 Vin, 15 Vout, pinout “A”, with control pin; REM10-243.3SW/C = 4:1 Input, 9–36 Vin, 3.3 Vout, pinout “C”, without control pin.
+
+认证与符合性：符合 RoHS 2+、REACH 和 ERP；通过 IEC/EN 60601-1、CSA/CAN C22.2 60601-01、ANSI/AAMI ES60601-1、EN 55011 认证。
+Compliance and certifications: RoHS 2+ compliant; REACH compliant; ERP compliant; IEC/EN 60601-1 certified; CSA/CAN C22.2 60601-01 certified; ANSI/AAMI ES60601-1 certified; EN 55011 certified.
+
+=== PAGE 2 ===
+
+规格（在环境温度 Ta = 25°C、标称输入电压、满载及预热后测量）。
+Specifications (measured @ Ta = 25°C, nominal input voltage, full load and after warm-up).
+
+基本特性：参数、条件、最小值、典型值、最大值。
+Basic Characteristics: Parameter, Condition, Min., Typ., Max.
+
+绝对最大输入电压（最长 3 秒）：2:1 输入时，标称 5 / 12 / 24 / 48 Vin 分别为最大 16 / 25 / 50 / 100 VDC；4:1 输入时，标称 24 / 48 Vin 分别为最大 50 / 100 VDC。
+Absolute Maximum Input Voltage (3 sec max.): for 2:1 input, 5 / 12 / 24 / 48 Vin nominal, maximum 16 / 25 / 50 / 100 VDC respectively; for 4:1 input, 24 / 48 Vin nominal, maximum 50 / 100 VDC respectively.
+
+欠压锁定：2:1 输入时，标称 5 / 12 / 24 / 48 Vin 的最小值分别为 4 / 8 / 16 / 33 VDC，最大值分别为 4.5 / 9 / 18 / 36 VDC；4:1 输入时，标称 24 / 48 Vin 的最小值分别为 8 / 16 VDC，最大值分别为 9 / 18 VDC。
+Under Voltage Lockout: for 2:1 input, 5 / 12 / 24 / 48 Vin nominal, minimum 4 / 8 / 16 / 33 VDC and maximum 4.5 / 9 / 18 / 36 VDC respectively; for 4:1 input, 24 / 48 Vin nominal, minimum 8 / 16 VDC and maximum 9 / 18 VDC respectively.
+
+启动时间：恒定电阻负载，上电或远程开/关时，典型值为 30 ms。
+Start-up Time: constant resistive load, Power up or Remote ON/OFF; typ. 30 ms.
+
+远程开/关（以 -Vin 引脚为参考）：DC-DC 开启为开路或 0–1.2 VDC；DC-DC 关闭为 2.2–12 VDC。CTRL 引脚电流最小 -0.5 mA，最大 1 mA；远程关闭输入电流典型值 2.5 mA。内部工作频率最小 270 kHz、典型 300 kHz、最大 330 kHz。
+Remote ON/OFF (referenced to -Vin Pin): DC-DC ON, Open or 0–1.2 VDC; DC-DC OFF, 2.2–12 VDC. Current of CTRL Pin: min. -0.5 mA, max. 1 mA; Remote OFF Input Current: typ. 2.5 mA. Internal Operating Frequency: min. 270 kHz, typ. 300 kHz, max. 330 kHz.
+
+输出纹波和噪声（带宽限制为 20 MHz）：3.3 和 5 Vout 使用 10 µF / 25 V X7R MLCC，典型 30 mVp-p；12 和 15 Vout 使用 10 µF / 25 V X7R MLCC，典型 40 mVp-p；24 Vout 使用 4.7 µF / 50 V X7R MLCC，典型 50 mVp-p。
+Output Ripple and Noise (20 MHz BW limited): 10 µF / 25 V X7R MLCC for 3.3, 5 Vout, typ. 30 mVp-p; 10 µF / 25 V X7R MLCC for 12, 15 Vout, typ. 40 mVp-p; 4.7 µF / 50 V X7R MLCC for 24 Vout, typ. 50 mVp-p.
+
+效率与负载关系图：型号 REM10-1212D；纵轴为效率 [%]，横轴为负载 [%]。具体曲线见原页。
+Efficiency vs. Load: REM10-1212D; vertical axis Efficiency [%], horizontal axis Load [%]. See the original page for the curve.
+
+稳压特性：输出精度 ±1.0%。输入调整率（从输入电压下限至上限）：单路 ±0.2%，双路 ±0.5%。负载调整率（从空载至满载）：单路 0.2%，双路 1.0%。交叉调整率（25% / 满载不对称负载，仅双路输出）±5.0%。瞬态响应（负载阶跃变化 25%）250 µs。
+Regulations: Output Accuracy ±1.0%. Line Regulation, low line to high line: Single ±0.2%, Dual ±0.5%. Load Regulation, no load to full load: Single 0.2%, Dual 1.0%. Cross Regulation, asymmetrical load 25% / Full Load, only Dual Output: ±5.0%. Transient Response, 25% load step change: 250 µs.
+
+=== PAGE 3 ===
+
+规格（在环境温度 Ta = 25°C、标称输入电压、满载及预热后测量）。
+Specifications (measured @ Ta = 25°C, nominal input voltage, full load and after warm-up).
+
+保护：短路保护（SCP）为连续保护、自动恢复；过载保护（OLP）为打嗝模式，典型值为额定输出电流的 150%。
+Protections: Short Circuit Protection (SCP), continuous, auto-recovery; Over Load Protection (OLP), Hiccup mode, 150% typ. of Iout rated.
+
+输出过压保护（OVP）：单路 3.3 Vout，3.7 VDC 最小 / 5 VDC 最大；5 Vout，5.6 / 7 VDC；12 Vout，13.5 / 16 VDC；15 Vout，18.3 / 22 VDC；24 Vout，29.1 / 34.5 VDC。双路 5 Vout，5.6 / 7 VDC；12 Vout，13.5 / 18.2 VDC；15 Vout，17 / 22 VDC。各组数值依次为最小值 / 最大值。
+Output Over Voltage Protection (OVP): Single 3.3 Vout, 3.7 VDC min. / 5 VDC max.; 5 Vout, 5.6 / 7 VDC; 12 Vout, 13.5 / 16 VDC; 15 Vout, 18.3 / 22 VDC; 24 Vout, 29.1 / 34.5 VDC. Dual 5 Vout, 5.6 / 7 VDC; 12 Vout, 13.5 / 18.2 VDC; 15 Vout, 17 / 22 VDC. Each pair gives min. / max.
+
+隔离电压：输入至输出 5 kVAC / 1 分钟；工作电压 250 VAC / 连续。隔离电容典型 12 pF、最大 17 pF。漏电流（240 VAC、60 Hz）为 2 µA。绝缘等级为加强绝缘；保护措施为 2MOPP；医疗器械分类为内置电源。
+Isolation Voltage: I/P to O/P 5 kVAC / 1 minute; working voltage 250 VAC / continuous. Isolation Capacitance 12 pF typ. / 17 pF max. Leakage Current at 240 VAC, 60 Hz: 2 µA. Insulation Grade: reinforced; Means of Protection: 2MOPP; Medical Device Classification: built-in power supply.
+
+内部电气间隙和爬电距离（输入至输出）≥8 mm。外部电气间隙和爬电距离（输入至输出）：C 型引脚排列 >19.72 mm；A 型引脚排列 >14.64 mm。
+Internal Clearance and Creepage, I/P to O/P: ≥8 mm. External Clearance and Creepage, I/P to O/P: “C” Pinning >19.72 mm; “A” Pinning >14.64 mm.
+
+注 5：此电源模块内部未安装熔断器，必须始终使用输入线路熔断器。建议使用慢熔断器：2:1 输入 5 V、12 V、24 V、48 V 分别使用 T5A、T2A、T1A、T0.5A；4:1 输入 24 V、48 V 分别使用 T2A、T1A。
+Note 5: This Power module is not internally fused. A input line fuse must be always used. Recommended fuse (slow blow): 2:1 input 5 V, 12 V, 24 V, 48 V: T5A, T2A, T1A, T0.5A respectively; 4:1 input 24 V, 48 V: T2A, T1A respectively.
+
+环境条件：最大外壳温度范围 -40°C 至 +105°C；最大环境温度范围参见下方“热计算”；温度系数典型值 0.02%/K；热阻抗为 18 K/W（自然对流 0.1 m/s）；工作海拔 5000 m；工作湿度最大 5%–95% RH（无冷凝）；污染等级 PD2。
+Environmental: Maximum Case Temperature Range -40°C to +105°C; Maximum Ambient Temperature Range see “Thermal Calculation” below; Temperature Coefficient 0.02%/K typ.; Thermal Impedance 18 K/W at natural convection 0.1 m/s; Operating Altitude 5000 m; Operating Humidity 5%–95% RH max., non-condensing; Pollution Degree PD2.
+
+平均无故障时间（MTBF）：根据 MIL-HDBK-217F、G.B.、+25°C，3849 × 10³ 小时。热冲击和振动：根据 MIL-STD-810F 标准。下页续。
+MTBF: according to MIL-HDBK-217F, G.B., +25°C, 3849 × 10³ hours. Thermal Shock and Vibration: according to MIL-STD-810F standard. Continued on next page.
