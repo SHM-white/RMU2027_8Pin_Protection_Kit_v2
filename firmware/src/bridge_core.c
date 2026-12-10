@@ -7,6 +7,26 @@ static const uint32_t k_rqcp_mask[3] = {CAN_TSR_RQCP0, CAN_TSR_RQCP1, CAN_TSR_RQ
 static const uint32_t k_txok_mask[3] = {CAN_TSR_TXOK0, CAN_TSR_TXOK1, CAN_TSR_TXOK2};
 static const uint32_t k_abrq_mask[3] = {CAN_TSR_ABRQ0, CAN_TSR_ABRQ1, CAN_TSR_ABRQ2};
 
+static uint32_t elapsed_ms_since(uint32_t now_ms, uint32_t then_ms)
+{
+    int32_t diff = (int32_t)(now_ms - then_ms);
+    return (diff > 0) ? (uint32_t)diff : 0U;
+}
+
+static void drop_stale_head_locked(struct bridge_port *port, uint32_t now_ms)
+{
+    while (port->tx_ring.count > 0U) {
+        uint32_t age_ms =
+            elapsed_ms_since(now_ms, port->tx_ring.frames[port->tx_ring.tail].rx_tick_ms);
+        if (age_ms < BRIDGE_TX_FRAME_MAX_AGE_MS) {
+            break;
+        }
+        port->tx_ring.tail = (uint16_t)((port->tx_ring.tail + 1U) & BRIDGE_TX_RING_MASK);
+        port->tx_ring.count--;
+        port->stats->tx_dropped_stale++;
+    }
+}
+
 static void zero_bytes(void *ptr, uint32_t size)
 {
     uint8_t *p = (uint8_t *)ptr;
@@ -86,6 +106,8 @@ static uint8_t try_load_one_mailbox_locked(struct bridge_port *dst,
 
 static void pump_tx_locked(struct bridge_port *dst, uint32_t now_ms)
 {
+    drop_stale_head_locked(dst, now_ms);
+
     while (dst->tx_ring.count > 0U) {
         const struct can_raw_frame *head_frame = &dst->tx_ring.frames[dst->tx_ring.tail];
 
@@ -166,7 +188,7 @@ static void port_housekeeping_1ms(struct bridge_port *port, uint32_t now_ms)
     for (uint8_t k = 0U; k < 3U; k++) {
         if ((port->mb_in_use[k] != 0U) && ((tsr & k_tme_mask[k]) == 0U) &&
             (port->mb_aborting[k] == 0U)) {
-            uint32_t elapsed_ms = now_ms - port->mb_submit_ms[k];
+            uint32_t elapsed_ms = elapsed_ms_since(now_ms, port->mb_submit_ms[k]);
             if (elapsed_ms >= BRIDGE_TX_MAILBOX_TIMEOUT_MS) {
                 port->mb_aborting[k] = 1U;
                 stats->tx_aborted_timeout++;
@@ -176,16 +198,6 @@ static void port_housekeeping_1ms(struct bridge_port *port, uint32_t now_ms)
     }
     if (abrq != 0U) {
         bxcan_write_tsr_abrq(can, abrq);
-    }
-
-    while (port->tx_ring.count > 0U) {
-        uint32_t age_ms = now_ms - port->tx_ring.frames[port->tx_ring.tail].rx_tick_ms;
-        if (age_ms < BRIDGE_TX_FRAME_MAX_AGE_MS) {
-            break;
-        }
-        port->tx_ring.tail = (uint16_t)((port->tx_ring.tail + 1U) & BRIDGE_TX_RING_MASK);
-        port->tx_ring.count--;
-        stats->tx_dropped_stale++;
     }
 
     pump_tx_locked(port, now_ms);

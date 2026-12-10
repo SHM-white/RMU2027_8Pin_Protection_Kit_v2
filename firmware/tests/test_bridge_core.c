@@ -492,6 +492,64 @@ static void test_9_tick_wraparound(void)
     printf("[PASS] test_9_tick_wraparound\n");
 }
 
+static void test_10_preemption_future_tick_not_expired(void)
+{
+    CAN_TypeDef can1, can2;
+    struct bridge_diag diag;
+    struct bridge_ctx ctx;
+
+    reset_hw(&can1, &can2);
+    bridge_init_state(&ctx, &can1, &can2, &diag);
+    bridge_can_hw_init_pair(&ctx, CAN_BTR_VALUE, 8U);
+
+    /* Simulate SysTick + CAN RX ISR advancing g_tick_ms to 101 after main captured 100. */
+    for (uint32_t i = 0U; i < 4U; i++) {
+        push_rx0(&can1, make_std_rir((uint16_t)(0x700U + i), 0U), 4U, i, 0U, 0U);
+        bridge_on_rx0_isr(&ctx, 0U, 101U);
+        can1.RF0R = 0U;
+        if (i < 3U) {
+            assert(sim_tx_submit_if_requested(&can2, (uint8_t)i) == 1U);
+        }
+    }
+
+    bridge_housekeeping_1ms(&ctx, 100U);
+    assert(diag.port[1].tx_aborted_timeout == 0U);
+    assert(diag.port[1].tx_dropped_stale == 0U);
+    assert(ctx.port[1].tx_ring.count == 1U);
+    assert(g_irq_lock_depth == 0);
+    printf("[PASS] test_10_preemption_future_tick_not_expired\n");
+}
+
+static void test_11_tx_isr_evicts_stale_before_submit(void)
+{
+    CAN_TypeDef can1, can2;
+    struct bridge_diag diag;
+    struct bridge_ctx ctx;
+
+    reset_hw(&can1, &can2);
+    bridge_init_state(&ctx, &can1, &can2, &diag);
+    bridge_can_hw_init_pair(&ctx, CAN_BTR_VALUE, 8U);
+
+    for (uint32_t i = 0U; i < 4U; i++) {
+        push_rx0(&can1, make_std_rir((uint16_t)(0x710U + i), 0U), 4U, i, 0U, 0U);
+        bridge_on_rx0_isr(&ctx, 0U, 100U);
+        can1.RF0R = 0U;
+        if (i < 3U) {
+            assert(sim_tx_submit_if_requested(&can2, (uint8_t)i) == 1U);
+        }
+    }
+    assert(ctx.port[1].tx_ring.count == 1U);
+
+    /* At 115 ms, TX completion ISR must drop the 15 ms stale queued frame instead of submitting it. */
+    sim_tx_complete(&can2, 0U, 1U);
+    bridge_on_tx_isr(&ctx, 1U, 115U);
+    assert(sim_tx_submit_if_requested(&can2, 0U) == 0U);
+    assert(diag.port[1].tx_dropped_stale == 1U);
+    assert(ctx.port[1].tx_ring.count == 0U);
+    assert(g_irq_lock_depth == 0);
+    printf("[PASS] test_11_tx_isr_evicts_stale_before_submit\n");
+}
+
 int main(void)
 {
     test_1_init_sequence();
@@ -503,6 +561,8 @@ int main(void)
     test_7_boot_while_can2_shorted_dominant();
     test_8_rx_hw_overrun_accounting();
     test_9_tick_wraparound();
-    printf("All 9 bridge_core unit tests PASSED.\n");
+    test_10_preemption_future_tick_not_expired();
+    test_11_tx_isr_evicts_stale_before_submit();
+    printf("All 11 bridge_core unit tests PASSED.\n");
     return 0;
 }

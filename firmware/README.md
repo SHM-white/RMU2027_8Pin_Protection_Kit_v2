@@ -2,15 +2,24 @@
 
 ## 1. 统一双板固件架构
 
-本固件采用**零外部依赖的裸机 C（Bare-Metal C + CMSIS）**编写，**同一份编译产物 (`rmu2027_can_bridge.elf/.bin/.hex`) 可直接烧录到 Host Board (`U9`) 与 Module Board (`U6`) 两块板卡**，无需条件编译区分：
+本固件采用**零外部依赖的裸机 C（Bare-Metal C + CMSIS）**编写，**同一份编译产物 (`rmu2027_can_bridge.elf/.bin/.hex`) 可直接烧录到 Host Board (`U9`)、Module Board (`U6`) 与 Motor CAN 通用转发小板 (`U3`, Sheet 4) 上**，无需条件编译区分：
 
-| 引脚 / 外设 | 芯片功能 | Host Board (`U9`) 对应物理侧 | Module Board (`U6`) 对应物理侧 |
+| 引脚 / 外设 | 芯片功能 | Host (`U9`) / Module (`U6`) 对应侧 | 电机 CAN 转发板 (`U3`, Sheet 4) 对应侧 |
 | :--- | :--- | :--- | :--- |
-| `PD0` / `PD1` | `16.000 MHz` HSE 晶振 | 主逻辑晶振（72 MHz SYSCLK，36 MHz PCLK1） | 模块侧晶振（72 MHz SYSCLK，36 MHz PCLK1） |
-| `PB8` / `PB9` | `CAN1_RX` / `CAN1_TX` (Remap1) | `U6 (TCAN1044AV)` → **本体裁判主干**（受保护内侧） | `U2 (TCAN1044AV)` → **大疆测速模块**（受保护内侧） |
-| `PB12` / `PB13` | `CAN2_RX` / `CAN2_TX` (Default) | `U8 (ISO1042DWVR)` → **8 芯 `REF_CAN_H/L`**（暴露外侧） | `U9 (TCAN1042HGV)` → **8 芯 `REF_CAN_H/L`**（暴露外侧） |
-| `PA13` / `PA14` | `SWDIO` / `SWCLK` | `CN3` (`53261-0471` 4Pin SWD) | `CN1` (`53261-0471` 4Pin SWD) |
+| `PD0` / `PD1` | `16.000 MHz` HSE 晶振 | 主逻辑/模块晶振（72 MHz SYSCLK，36 MHz PCLK1） | 16 MHz 晶振（72 MHz SYSCLK，36 MHz PCLK1） |
+| `PB8` / `PB9` | `CAN1_RX` / `CAN1_TX` (Remap1) | 受保护内侧（裁判主干 / 测速模块） | 安全内侧 `J_SAFE`（MC02 / 电机电调） |
+| `PB12` / `PB13` | `CAN2_RX` / `CAN2_TX` (Default) | 暴露 8 芯侧 `REF_CAN_H/L` | 暴露 8 芯侧 `J_EXT`（`MOT_CAN_H/L`） |
+| `PC0` / `PC1` / `PC2` | 推挽输出 (2 MHz) | 悬空未接（若实板焊盘悬空则安全无副作用；复用前须确认未被他用） | `LED_SYS(黄)` / `LED_CAN1(黄绿)` / `LED_CAN2(红)` 诊断灯 |
+| `PA13` / `PA14` | `SWDIO` / `SWCLK` | 4Pin SWD 接口 | `J_SWD` (`53261-0471` 4Pin SWD) |
 | `BOOT0` | `10 kΩ` 下拉接地 | 上电固定从 Flash 启动 | 上电固定从 Flash 启动 |
+
+### 状态诊断 LED 语义（仅电机 CAN 转发板 `PC0/PC1/PC2` 贴装）
+
+| 指示灯 | 引脚 | 熄灭 | 闪烁 | 常亮 |
+| :--- | :--- | :--- | :--- | :--- |
+| `LED_SYS`（黄） | `PC0 (Pin 8)` | MCU 掉电/复位 | **1 Hz 慢闪**：16 MHz HSE 正常；**10 Hz 快闪**：HSE 失败（已锁定禁发 CAN） | 程序跑飞或死机 |
+| `LED_CAN1`（黄绿） | `PC1 (Pin 9)` | `J_SAFE` 空闲已同步 | 有报文收发活动（按主循环 1 ms 拍计数保持 ~120 ms，10 Hz 闪烁） | `Bus-Off` / `INAK` / `Error-Passive` 或 **HSE 失败被禁能 CAN** 告警 |
+| `LED_CAN2`（红） | `PC2 (Pin 10)` | `J_EXT` 空闲已同步 | 有报文收发活动（按主循环 1 ms 拍计数保持 ~120 ms，10 Hz 闪烁） | `Bus-Off` / `INAK` / `Error-Passive` 或 **HSE 失败被禁能 CAN** 告警 |
 
 ## 2. 为什么选择裸机而非 Zephyr
 
@@ -27,7 +36,7 @@
 ## 3. CAN 位时序参数 (`1 Mbps` 默认)
 
 - 时钟树：`16 MHz HSE -> PREDIV1 (/2) = 8 MHz -> PLL (*9) = 72 MHz SYSCLK -> APB1 (/2) = 36 MHz PCLK1`
-- 若无外部晶振（仅台架裸芯片调试），自动回退到 `HSI/2 (4 MHz) * 9 = 36 MHz SYSCLK / 36 MHz PCLK1`，保持 `PCLK1 = 36 MHz` 不变。
+- 默认开启 `BRIDGE_REQUIRE_HSE_LOCK=1`：若 16 MHz 外部晶振未起振或 PLL 未锁，安全回退到 HSI 后**自动禁止使能 CAN**（防止 ±2% 温漂在 1 Mbps 总线上制造错误帧）并让 `LED_SYS` 10 Hz 快闪告警；仅无晶振台架裸芯片调试时可编译 `-DBRIDGE_REQUIRE_HSE_LOCK=0`。
 - `bxCAN` 位时序：`Prescaler = 2` (`18 tq/bit`), `SYNC = 1 tq`, `TS1 = 14 tq`, `TS2 = 3 tq`, `SJW = 2 tq`，采样点 **`83.33%`**。可通过 `make CAN_BITRATE_BPS=500000UL` 或 `250000UL` 切换速率。
 
 ## 4. 编译、单元测试与烧录（Debian WSL）
@@ -38,7 +47,7 @@ cd /mnt/d/Documents/source/RMU2027_8Pin_Protection_Kit_v2/firmware
 # 1. 编译双板统一固件 (.elf / .bin / .hex)
 make clean && make
 
-# 2. 运行宿主机单元测试 (9 项状态机与故障隔离测试)
+# 2. 运行宿主机单元测试 (11 项状态机与故障隔离测试)
 make test
 
 # 3. 通过 OpenOCD 烧录 (ST-Link 或 CMSIS-DAP)

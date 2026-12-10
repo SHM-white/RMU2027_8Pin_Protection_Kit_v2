@@ -1,19 +1,22 @@
 # RMU 2027 8 芯重装连接器保护板（V2.2 — 20 W 实板同步）：芯片数据手册、官方参考原理图与本地资料索引
 
 > **说明**：本仓库已将全部核心器件的官方 PDF 数据手册、原厂评估板（EVM）带完整原理图文档、关键原理图高亮 PNG 截图及开源 KiCad 工程下载到本地并完成校验（`%PDF-` 头部与页数完整校验通过），可直接离线对照画板。  
-> **V2.2 实板同步注记**：立创 EDA 实板工程已升级至 **20 W 隔离电源 `URB2412YMD-20WR3`（`C970759`）**、双板 **`STM32F105RBT6`（`C8349`）**、`PESD2CANFD36LT-QR`（`C7327370`），最新实板采购清单请以 [BOM_8Pin_Protection_Boards_v2.csv](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/BOM_8Pin_Protection_Boards_v2.csv) 为准；下方 `schematics_ready_to_copy/` 仍保留 V2.1 原始 10 W / `STM32G0B1` 参考图供比对。
+> **V2.2 实板同步注记**：立创 EDA 实板工程已升级至 **20 W 隔离电源 `URB2412YMD-20WR3`（`C970759`）**、全系 **`STM32F105RBT6`（`C8349`）**、`PESD2CANFD36LT-QR`（`C7327370`），Sheet 4 电机 CAN 转发板新增 **`SK310`（`C138941`）**、**`SMD1210-025-60V`（`C3646890`）**、**`RC2512FK-7W51RL`（`C326579`）**；最新实板与 Sheet 4 采购清单请以 [BOM_8Pin_Protection_Boards_v2.csv](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/BOM_8Pin_Protection_Boards_v2.csv) 与 [BOM_Sheet4_Motor_CAN_Repeater.csv](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/BOM_Sheet4_Motor_CAN_Repeater.csv) 为准，下方 `schematics_ready_to_copy/` Sheet 1–3 为 V2.1 参考图（Sheet 4 为最新定稿基线）。
 
 ---
 
 ## 一、快速对照画板入口（本地文件夹）
 
-* **1:1 去冗余可抄高清原理图（首推优先看这 3 张，按 V2.1 定稿 BOM 值绘制）**：[`schematics_ready_to_copy/`](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/schematics_ready_to_copy/)
+* **1:1 去冗余可抄高清原理图（按实板定稿 BOM 值绘制）**：[`schematics_ready_to_copy/`](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/schematics_ready_to_copy/)
   * **第 1 张（模块侧小板 `Module Board`）**：[Sheet1_Module_Board_Clean_Schematic.png](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/schematics_ready_to_copy/Sheet1_Module_Board_Clean_Schematic.png) ｜ [PDF 版](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/schematics_ready_to_copy/Sheet1_Module_Board_Clean_Schematic.pdf)
   * **第 2 张（车体主控侧第 1 页 `Host Board Sheet 1`）**：[Sheet2_Host_Board_Sheet1_Ref12V_and_CAN_Gateway.png](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/schematics_ready_to_copy/Sheet2_Host_Board_Sheet1_Ref12V_and_CAN_Gateway.png) ｜ [PDF 版](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/schematics_ready_to_copy/Sheet2_Host_Board_Sheet1_Ref12V_and_CAN_Gateway.pdf)
   * **第 3 张（车体主控侧第 2 页 `Host Board Sheet 2`）**：[Sheet3_Host_Board_Sheet2_Motor24V_and_CAN.png](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/schematics_ready_to_copy/Sheet3_Host_Board_Sheet2_Motor24V_and_CAN.png) ｜ [PDF 版](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/schematics_ready_to_copy/Sheet3_Host_Board_Sheet2_Motor24V_and_CAN.pdf)
-* **投板前总览与逐引脚接线手册（V2.2 20 W 同步）**：[Schematic_Design_Reference_and_Audit_v2.1.md](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/Schematic_Design_Reference_and_Audit_v2.1.md)
-* **PCB 布线规范与全网络线宽指南（V2.2 20 W 同步）**：[PCB_Routing_and_Layout_Guidelines_v2.1.md](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/PCB_Routing_and_Layout_Guidelines_v2.1.md)
-* **完整 BOM 采购清单（与立创 EDA 工程同步）**：[BOM_8Pin_Protection_Boards_v2.csv](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/BOM_8Pin_Protection_Boards_v2.csv)
+  * **第 4 张（双端通用电机 CAN 转发板 `Sheet 4 Rev2`）**：[Sheet4_Motor_CAN_Repeater_Clean_Schematic.png](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/schematics_ready_to_copy/Sheet4_Motor_CAN_Repeater_Clean_Schematic.png) ｜ [PDF 版](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/schematics_ready_to_copy/Sheet4_Motor_CAN_Repeater_Clean_Schematic.pdf)
+* **投板前总览与逐引脚接线手册（V2.2 20 W + Sheet 4 同步）**：[Schematic_Design_Reference_and_Audit_v2.1.md](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/Schematic_Design_Reference_and_Audit_v2.1.md)
+* **PCB 布线规范与全网络线宽指南（V2.2 20 W + Sheet 4 同步）**：[PCB_Routing_and_Layout_Guidelines_v2.1.md](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/PCB_Routing_and_Layout_Guidelines_v2.1.md)
+* **完整 BOM 采购清单**：
+  * 主板与模块板：[BOM_8Pin_Protection_Boards_v2.csv](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/BOM_8Pin_Protection_Boards_v2.csv)
+  * 电机 CAN 通用转发板（Sheet 4 单板 BOM）：[BOM_Sheet4_Motor_CAN_Repeater.csv](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/BOM_Sheet4_Motor_CAN_Repeater.csv)
 * **详细设计方案（V2.2 20 W 同步定稿）**：[RMU2027_8芯重装连接器隔离保护模块详细设计方案_v2.md](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/RMU2027_8芯重装连接器隔离保护模块详细设计方案_v2.md)
 * **原厂原理图直接截图（250 DPI PNG）**：[`reference_schematics/extracted_png/`](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/reference_schematics/extracted_png/)
 

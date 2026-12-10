@@ -236,3 +236,64 @@ GH1.25-2P U7 (REF_CAN_H/L) ◀─▶ [D4:PESD2CANFD36 + 背面F1/F2+R14/R17+C26]
 * **LMR36510 65 V 1 A 降压 5 V 参考图**：[LMR36510_5V_Buck_Schematic.png](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/reference_schematics/extracted_png/LMR36510_5V_Buck_Schematic.png)
 * **STM32G0B1 官方核心板时钟/SWD/复位参考**：[ST_MB1360_Nucleo_G0B1_Sheet3.png](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/reference_schematics/extracted_png/ST_MB1360_Nucleo_G0B1_Sheet3.png)（原文档：[ST_MB1360_NUCLEO-G0B1RE_Schematic.pdf](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/reference_schematics/ST_MB1360_NUCLEO-G0B1RE_Schematic.pdf)）
 * **隔离 DC-DC 封装引脚对比**：[RECOM_REM10_Pinning_C_and_A.png](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/reference_schematics/extracted_png/RECOM_REM10_Pinning_C_and_A.png) ｜ [Mornsun_URB2412YMD_10WR3_Pinout_Footprint.png](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/reference_schematics/extracted_png/Mornsun_URB2412YMD_10WR3_Pinout_Footprint.png)
+
+---
+
+## 六、增补板卡：电机 CAN 通用转发板（Sheet 4 Rev2）逐脚接线、固件修复与备料余量核对
+
+> **配套图纸与 BOM**：[Sheet4_Motor_CAN_Repeater_Clean_Schematic.png](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/schematics_ready_to_copy/Sheet4_Motor_CAN_Repeater_Clean_Schematic.png) ｜ [BOM_Sheet4_Motor_CAN_Repeater.csv](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/BOM_Sheet4_Motor_CAN_Repeater.csv)
+
+### 6.1 电源级（复用 Host Board 区 1 + XT30PW-M + 双电源灯）
+
+| 器件 / 网络 | 引脚 / 连接定义 | 规格与说明 |
+| :--- | :--- | :--- |
+| **`J_PWR` (`XT30PW-M`, `C53373776`)** | **`Pin 2 (+)`** → `F_PWR`；**`Pin 1 (-)`** → `GND_MAIN`；`Pin 3/4` 固定耳 → `NC` | 卧贴公头，兼容 7–30 V（12 V / 24 V 安全侧输入）；已在立创 EDA `XT30PW-M` 符号核对 **`Pin 1 = -`、`Pin 2 = +`** |
+| **`F_PWR` (`C3646890`)** | 串接于 `J_PWR Pin 2 (+)` 与 `VIN_IN` 之间 | `F1210` 封装 `60 V / 0.25 A` 保持（`SMD1210-025-60V` / 等效 `1210L025/60AR`） |
+| **`D1` (`SMBJ33CA`, `C78420`)** | 跨接 `VIN_IN` 与 `GND_MAIN`（置于 `D_REV` 前端） | `V_RWM = 33 V`，`V_C(max) = 53.3 V @ 11.3 A`（10/1000 µs），在 `D_REV` 前吸收正负浪涌 |
+| **`D_REV` (`SK310`, `C138941`)** | 阳极接 `VIN_IN`、阴极接 `VIN_PROT` | `100 V / 3 A` SMA (`DO-214AC`) 肖特基防反接（若确保绝不反接且省去 `F_PWR`，可退化为与 Host 区 1 完全相同的直连结构） |
+| **`U1` (`LMR36510ADDAR`, `C1858393`)** | `1=PGND, 2=VIN, 3=EN(接VIN), 4=PG(NC), 5=FB, 6=VCC, 7=BOOT, 8=SW, EP=GND_MAIN` | `VIN_PROT` 配 `C2(10µF/100V C576517)`+`C3(100nF/100V C113803)`+`C18(2.2µF/100V C913599)`+`C20(220nF/100V C599887)`；`BOOT-SW` 接 `C23(100nF/50V)`；`VCC` 接 `C25(1µF/25V C5673)`；`SW` 经 `L1(22µH SWPA6045S220MT, 1.8A额定/2.2A饱和)` 出 `5V_MOT`（`2×22µF/25V`）；`FB` 接 `R13(100kΩ)`/`R16(24.9kΩ)` → `5.016 V` |
+| **`U2` (`TLV75533PDBVR`, `C404027`)** | `1=IN(5V_MOT + C27 1µF), 2=GND, 3=EN(接IN), 4=NC, 5=OUT(3.3V_MOT)` | 输出接 `C28(1µF)` + `C29(10µF)` 至 `GND_MAIN` |
+| **`LED_5V` / `LED_3V3`** | `5V_MOT`→`R_L5(1kΩ C21190)`→`LED_5V(蓝 C2986058)`→`GND`；`3.3V_MOT`→`R_L3(1kΩ)`→`LED_3V3(黄绿 C2289)`→`GND` | `5V_MOT` 配蓝灯（Vf≈3.1V → ~1.9 mA）、`3.3V_MOT` 配低 Vf 黄绿灯（Vf≈2.1V → ~1.2 mA），3.3 V 下也能亮度充足 |
+
+### 6.2 MCU（`U3: STM32F105RBT6`）与诊断灯接线
+
+* **电源与去耦**：`VBAT(1)`、`VDD_1..4(19,32,48,64)` → `3.3V_MOT`（`C_VDD1..4 + C_VBAT` 共 `5×100 nF C14663` + `C_VDD_BULK 4.7 µF C69335`）；`VDDA(13)` → `3.3V_MOT`（独立 `C_VDDA1 1 µF C5673` + `C_VDDA2 10 nF C57112` 至 `VSSA(12)`）；`VSSA(12)`、`VSS_1..4(18,31,47,63)` → `GND_MAIN`。
+* **时钟、复位与启动**：`PD0-OSC_IN(5)` / `PD1-OSC_OUT(6)` 接 `X1 (X322516MLB4SI, 16 MHz, 9 pF)` Pin 1/3 + `C12/C13 (12 pF)`，`X1` Pin 2/4 接地；`NRST(7)` 接 `C_RST (100 nF)` + 测试焊盘 `TP_NRST`；`BOOT0(60)` 经 `10 kΩ` 下拉至 `GND_MAIN`。
+* **CAN、SWD 与 LED**：`PB13(34)=CAN2_TX`、`PB12(33)=CAN2_RX`（接暴露侧 `U4`）；`PB9(62)=CAN1_TX`、`PB8(61)=CAN1_RX`（接安全侧 `U5`）；`PA13(46)/PA14(49)` 接 `J_SWD (53261-0471)`；`PC0(8)→R_LSYS(1kΩ)→LED_SYS(黄 C72038)`、`PC1(9)→R_LC1(1kΩ)→LED_CAN1(黄绿 C2289)`、`PC2(10)→R_LC2(1kΩ)→LED_CAN2(红 C2286)`（均为 Vf≤2.4 V 高亮管芯，3.3 V 直驱电流 ≥1.2 mA）。（注：Host 原主控板 EasyEDA 实板位号为 `U9`，Module 板为 `U6`，本板为 `U3`，前文部分方案文字沿用旧位号 `U3`，以 BOM 与原理图为准。）
+
+### 6.3 暴露侧 `U4`（`TCAN1042HGVDRBRQ1`）与安全侧 `U5`（`TCAN1044AVDRBRQ1`）
+
+* 两颗均锁定 **VSON-8 `DRB` 封装（3×3 mm）**，底部散热焊盘接 `GND_MAIN`：`1=TXD`（`10 kΩ` 上拉至 `3.3V_MOT`）、`2=GND`、`3=VCC`（`5V_MOT` + `100 nF` + `10 µF`）、`4=RXD`（串 `22 Ω` 至 MCU）、`5=VIO`（`3.3V_MOT` + `100 nF`）、`6=CANL`、`7=CANH`、`8=STB`（`10 kΩ` 下拉至 `GND_MAIN`）。
+* **暴露口 `J_EXT`（`GH1.25-2P` 卧贴，丝印标红）**：Pin 2 = `EXT_CAN_H`（接 RMU 8 芯头 Pin 7）、Pin 1 = `EXT_CAN_L`（接 RMU 8 芯头 Pin 8），Pin 3/4 固定焊耳 `NC`；配 `D4 (PESD2CANFD36LT-QR)` 与必贴 PTC 分裂终端（`F1/F2 1812L005/90QR` + `R14/R17 51 Ω 2 W RC2512FK-7W51RL C326579` + `C26 4.7 nF/100 V`；注：25.2 V 单故障最坏瞬时每颗约 3 W 直到 50 mA PPTC 在约 0.1–0.2 s 动作跳闸，2 W 2512 抗脉冲远优于 1 W，仅台架常测可复用库存 `51 Ω 1 W C41977`）。
+* **安全口 `J_SAFE`（`GH1.25-2P` 卧贴）**：Pin 2 = `SAFE_CAN_H`、Pin 1 = `SAFE_CAN_L`，Pin 3/4 固定焊耳 `NC`；配 `D3 (PESD2CANFD36LT-QR)` 与预留 `R_TS1/R_TS2 (60.4 Ω)` + `C_TS (4.7 nF)`（默认 `DNP`）。
+* **选型备胎提示**：若立创商城 `TCAN1042HGVDRBRQ1` (`C2671243`) 库存紧张，可直接采用 pin-to-pin 兼容的 **`TCAN1042HVDRBRQ1` / `TCAN1042HVDRBTQ1`**（±70 V 带 `VIO`，2 Mbps Classic CAN 完全够用）。
+
+### 6.4 现有采购余料复用与 2 块板补买核对表（基于 `BOM261127000450` 与精确订单 C 编码）
+
+> 以下按 **原订单购买数 −（Host Board + Module Board 按 BOM 精确编码已用数）** 核销余量，用于制作 **2 块 Sheet 4 小板**（共 68 颗贴装器件/板；注：`XT30PW-M` 与 `GH1.25-2P` 实验室常备，不列入新购清单）。
+
+| 分类 | 物料 / 规格 | 对应立创 C 编码 | 原单已购 / 已用 / **余量** | **2 板共需** | 处理结论 |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| **必买芯片** | `STM32F105RBT6` | `C8349` | 2 / 2 / **0** | **2** | **新买 2 颗** |
+| **必买芯片** | `LMR36510ADDAR` | `C1858393` | 2 / 2 / **0** | **2** | **新买 2 颗** |
+| **必买芯片** | `TCAN1044AVDRBRQ1` | `C3234119` | 1 / 1 / **0** | **2** | **新买 2 颗** |
+| **必买芯片** | `TCAN1042HGVDRBRQ1` | `C2671243` | 1 / 1 / **0** | **2** | **新买 2 颗**（缺货换 `TCAN1042HVDRBRQ1`） |
+| **补足数量** | `10 µF / 100 V` (1210) | `C576517` | 8 / 7 / **1** | **2** | **至少补买 1 颗**（推荐买 2–4 颗备余） |
+| **升耐压/新增** | `SK310` (`100 V/3 A SMA` 肖特基) | `C138941` | 0 / 0 / **0** | **2** | **新买 2 颗** |
+| **升耐压/新增** | `SMD1210-025-60V` (`1210 60V/0.25A`) | `C3646890` | 0 / 0 / **0** | **2** | **新买 2 颗** |
+| **升耐压/新增** | `2.2 µF / 100 V` (`1206 X7R GRM31...`) | `C913599` *(原单C125847为50V)* | 10 / 0 / **10 (50V)** *(若按同值替换)* | **2** | **新买 2 颗 100 V**（50V 不覆盖瞬态裕量） |
+| **升耐压/新增** | `220 nF / 100 V` (`0805 X7R C0805C...`) | `C599887` *(原单C64705为50V)* | 10 / 2 / **8 (50V)** | **2** | **新买 2 颗 100 V**（或用余料 `100nF/100V C113803`） |
+| **升耐压/新增** | `51 Ω 2 W` (`2512 RC2512FK-7W51RL`) | `C326579` *(原单C41977为1W)* | 10 / 4 / **6 (1W)** | **4** | **新买 4 颗 2 W**（台架临时可用余料 `1W`） |
+| **新增 LED** | `0603 LED` 蓝2(`C2986058`)/黄绿4(`C2289`)/黄2(`C72038`)/红2(`C2286`) + `1 kΩ`×10(`C21190`) | 见左 | 0 / 0 / **0** | **10+10** | **新买 LED 共 10 颗 + `1 kΩ` 10 颗** |
+| **直接复用** | `TLV75533PDBVR` (`C404027`)、晶振 `X1` (`C13738`)、`532610471` (`C696092`) | 见左 | 5 / 2 / **3** | **2** | **直接复用** |
+| **直接复用** | `22 µH` 电感 (`C83454`) | `C83454` | 10 / 2 / **8** | **2** | **直接复用**（1.8 A 额定 / 2.2 A 饱和，板载负载 <0.2 A） |
+| **直接复用** | `SMBJ33CA` (`C78420`) / `1812L005/90QR` (`C55089864`) | 见左 | `C78420` 按码余 10*(若有替换约余6)* / `C55089864` 余 **6** | **2 / 4** | **确认实物余量 ≥2 / ≥4 后复用** |
+| **直接复用** | `PESD2CANFD36LT-QR` (`C7327370`) | `C7327370` | 10 / 5 / **5** | **4** | **直接复用** |
+| **直接复用** | `100nF/100V`(`C113803`)、`100nF/50V`(`C14663`,余74需22)、`1uF`(`C5673`)、`10uF/25V`(`C96446`)、`4.7uF`(`C69335`)、`22uF`(`C12891`)、`4.7nF`(`C115052`)、`12pF`(`C5137591`) | 见左 | 余 **8~97 颗** | 各 2~22 颗 | **全部直接复用**；`C_VDDA2` (`10nF`) 用 `C57112` 或复用 `C14663` |
+| **直接复用** | `100kΩ`(`C25803`)、`24.9kΩ`(`C25962`)、`10kΩ`(`C2906982`)、`22Ω`(`C23345`)、`60.4Ω`(`C2933738` 备用DNP) | 见左 | 余 **96~100 颗** | 各 0~10 颗 | **全部直接复用**（`C_TS/R_TS` 默认 DNP） |
+
+### 6.5 `firmware/` 双板通用固件升级要点（`v1.1.0` 已同步修复并验证）
+
+1. **修复时间戳竞态下溢 Bug**（[bridge_core.c](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/firmware/src/bridge_core.c)）：`port_housekeeping_1ms()` 使用有符号差值计算 `elapsed_ms_since(now_ms, then_ms)`，防止 `main.c` 读 `g_tick_ms` 后被 `SysTick`/`CAN_RX` 抢占引起无符号减法下溢误中止/丢弃新帧；`pump_tx_locked()` 在入硬件邮箱前同步剔除超龄帧。
+2. **修复 `clock_init()` 与 HSE 强制门禁**（[main.c](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/firmware/src/main.c)、[bridge_config.h](file:///d:/Documents/source/RMU2027_8Pin_Protection_Kit_v2/firmware/src/bridge_config.h)）：回退 HSI 前校验 `SWS_HSI` 与 `PLLRDY==0` 超时；仅当 `HSE 72 MHz` 锁死（或编译 `-DBRIDGE_REQUIRE_HSE_LOCK=0` 且成功进入 `HSI 36 MHz PLL` 时）才使能 CAN（绝不对 8 MHz 原始 HSI 套用 36 MHz CAN 波特率），并通过 `PC0/PC1/PC2` 驱动 3 颗诊断灯（仍兼容前两块未接灯的老板卡，前提实板对应焊盘确为悬空）。
+3. **固件编译与单元测试结果**：`arm-none-eabi-gcc` 0 警告编译通过，宿主机 **11 项**单元测试（含 `test_10` 抢占时间戳防下溢、`test_11` TX 中断前剔除过期帧）全部通过。

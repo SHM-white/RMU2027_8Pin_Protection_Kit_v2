@@ -28,6 +28,14 @@ static uint8_t wait_field_eq(volatile const uint32_t *reg, uint32_t mask, uint32
     return ((*reg & mask) == val) ? 1U : 0U;
 }
 
+static uint8_t wait_flag_clear(volatile const uint32_t *reg, uint32_t mask, uint32_t loops)
+{
+    while (((*reg & mask) != 0U) && (loops > 0U)) {
+        loops--;
+    }
+    return ((*reg & mask) == 0U) ? 1U : 0U;
+}
+
 static void clock_init(void)
 {
     RCC->CR |= RCC_CR_HSEON;
@@ -46,27 +54,42 @@ static void clock_init(void)
         RCC->CR |= RCC_CR_PLLON;
         if (wait_flag_set(&RCC->CR, RCC_CR_PLLRDY, BRIDGE_INIT_WAIT_LOOPS) != 0U) {
             RCC->CFGR = (RCC->CFGR & ~RCC_CFGR_SW_Msk) | RCC_CFGR_SW_PLL;
-            (void)wait_field_eq(&RCC->CFGR, RCC_CFGR_SWS_Msk, RCC_CFGR_SWS_PLL,
-                                BRIDGE_INIT_WAIT_LOOPS);
-            SystemCoreClock = 72000000UL;
-            g_bridge_diag.clock_source = BRIDGE_CLK_HSE_72MHZ;
+            if (wait_field_eq(&RCC->CFGR, RCC_CFGR_SWS_Msk, RCC_CFGR_SWS_PLL,
+                              BRIDGE_INIT_WAIT_LOOPS) != 0U) {
+                SystemCoreClock = 72000000UL;
+                g_bridge_diag.clock_source = BRIDGE_CLK_HSE_72MHZ;
+                return;
+            }
+        }
+    }
+
+    /* Ensure SYSCLK is back on HSI and PLL is fully disabled before reconfiguring PLLSRC/PLLMULL. */
+    RCC->CFGR &= ~RCC_CFGR_SW_Msk;
+    if ((wait_field_eq(&RCC->CFGR, RCC_CFGR_SWS_Msk, RCC_CFGR_SWS_HSI, BRIDGE_INIT_WAIT_LOOPS) != 0U) &&
+        ((RCC->CR &= ~RCC_CR_PLLON),
+         (wait_flag_clear(&RCC->CR, RCC_CR_PLLRDY, BRIDGE_INIT_WAIT_LOOPS) != 0U))) {
+        /* Fallback for crystal-less bench debugging: HSI/2 (4 MHz) * 9 = 36 MHz SYSCLK, PCLK1 = 36 MHz. */
+        FLASH->ACR = FLASH_ACR_PRFTBE | (1UL << FLASH_ACR_LATENCY_Pos);
+        RCC->CFGR = (RCC->CFGR & ~(RCC_CFGR_HPRE_Msk | RCC_CFGR_PPRE1_Msk | RCC_CFGR_PPRE2_Msk |
+                                   RCC_CFGR_PLLSRC_Msk | RCC_CFGR_PLLMULL_Msk)) |
+                    RCC_CFGR_HPRE_DIV1 | RCC_CFGR_PPRE1_DIV1 | RCC_CFGR_PPRE2_DIV1 |
+                    RCC_CFGR_PLLMULL9;
+
+        RCC->CR |= RCC_CR_PLLON;
+        if ((wait_flag_set(&RCC->CR, RCC_CR_PLLRDY, BRIDGE_INIT_WAIT_LOOPS) != 0U) &&
+            ((RCC->CFGR = (RCC->CFGR & ~RCC_CFGR_SW_Msk) | RCC_CFGR_SW_PLL),
+             wait_field_eq(&RCC->CFGR, RCC_CFGR_SWS_Msk, RCC_CFGR_SWS_PLL,
+                           BRIDGE_INIT_WAIT_LOOPS) != 0U)) {
+            SystemCoreClock = 36000000UL;
+            g_bridge_diag.clock_source = BRIDGE_CLK_HSI_36MHZ_FALLBACK;
             return;
         }
     }
 
-    /* Fallback for crystal-less bench debugging: HSI/2 (4 MHz) * 9 = 36 MHz SYSCLK, PCLK1 = 36 MHz. */
-    FLASH->ACR = FLASH_ACR_PRFTBE | (1UL << FLASH_ACR_LATENCY_Pos);
-    RCC->CFGR = (RCC->CFGR & ~(RCC_CFGR_HPRE_Msk | RCC_CFGR_PPRE1_Msk | RCC_CFGR_PPRE2_Msk |
-                               RCC_CFGR_PLLSRC_Msk | RCC_CFGR_PLLMULL_Msk)) |
-                RCC_CFGR_HPRE_DIV1 | RCC_CFGR_PPRE1_DIV1 | RCC_CFGR_PPRE2_DIV1 |
-                RCC_CFGR_PLLMULL9;
-
-    RCC->CR |= RCC_CR_PLLON;
-    (void)wait_flag_set(&RCC->CR, RCC_CR_PLLRDY, BRIDGE_INIT_WAIT_LOOPS);
-    RCC->CFGR = (RCC->CFGR & ~RCC_CFGR_SW_Msk) | RCC_CFGR_SW_PLL;
-    (void)wait_field_eq(&RCC->CFGR, RCC_CFGR_SWS_Msk, RCC_CFGR_SWS_PLL, BRIDGE_INIT_WAIT_LOOPS);
-    SystemCoreClock = 36000000UL;
-    g_bridge_diag.clock_source = BRIDGE_CLK_HSI_36MHZ_FALLBACK;
+    RCC->CFGR &= ~RCC_CFGR_SW_Msk;
+    FLASH->ACR = FLASH_ACR_PRFTBE;
+    SystemCoreClock = 8000000UL;
+    g_bridge_diag.clock_source = BRIDGE_CLK_HSI_FAIL;
 }
 
 static void gpio_init(void)
@@ -82,7 +105,11 @@ static void gpio_init(void)
     GPIOA->CRL = 0x00000000UL;
     GPIOA->CRH &= (0xFUL << 20U) | (0xFUL << 24U); /* Keep PA13 (SWDIO) and PA14 (SWCLK) */
     GPIOB->CRL = 0x00000000UL;
-    GPIOC->CRL = 0x00000000UL;
+    /* PC0 (LED_SYS), PC1 (LED_CAN1), PC2 (LED_CAN2): 2 MHz Push-Pull Output (0x2); PC3..7 Analog. */
+    GPIOC->BRR = (1UL << BRIDGE_LED_SYS_PIN) | (1UL << BRIDGE_LED_CAN1_PIN) |
+                 (1UL << BRIDGE_LED_CAN2_PIN);
+    GPIOC->CRL = (0x2UL << (BRIDGE_LED_SYS_PIN * 4U)) | (0x2UL << (BRIDGE_LED_CAN1_PIN * 4U)) |
+                 (0x2UL << (BRIDGE_LED_CAN2_PIN * 4U));
     GPIOC->CRH = 0x00000000UL;
     GPIOD->CRL &= (0xFUL << 0U) | (0xFUL << 4U); /* Keep PD0/PD1 (16 MHz HSE) */
     GPIOD->CRH = 0x00000000UL;
@@ -151,10 +178,58 @@ void CAN2_TX_IRQHandler(void)
     bridge_on_tx_isr(&g_bridge, 1U, g_tick_ms);
 }
 
+static void set_pc_led(uint8_t pin, uint8_t on)
+{
+    if (on != 0U) {
+        GPIOC->BSRR = (1UL << pin);
+    } else {
+        GPIOC->BRR = (1UL << pin);
+    }
+}
+
+static void update_status_leds_1ms(uint32_t now_ms, uint8_t can_enabled)
+{
+    static uint32_t last_total[2];
+    static uint16_t act_hold_ms[2];
+    static const uint8_t k_can_led_pin[2] = {BRIDGE_LED_CAN1_PIN, BRIDGE_LED_CAN2_PIN};
+
+    uint32_t sys_period = (g_bridge_diag.clock_source == BRIDGE_CLK_HSE_72MHZ)
+                              ? (2U * BRIDGE_LED_SYS_HALF_PERIOD_MS)
+                              : (2U * BRIDGE_LED_FAIL_HALF_PERIOD_MS);
+    uint8_t sys_on = ((now_ms % sys_period) < (sys_period / 2U)) ? 1U : 0U;
+    set_pc_led(BRIDGE_LED_SYS_PIN, sys_on);
+
+    for (uint8_t i = 0U; i < 2U; i++) {
+        const struct bridge_port_stats *st = &g_bridge_diag.port[i];
+        uint32_t total = st->rx_frames + st->tx_ok;
+        uint8_t fault = (can_enabled == 0U) || (st->in_bus_off != 0U) || (st->waiting_sync != 0U) ||
+                        ((st->last_esr & CAN_ESR_EPVF) != 0U);
+        uint8_t led_on = 0U;
+
+        if (total != last_total[i]) {
+            last_total[i] = total;
+            act_hold_ms[i] = BRIDGE_LED_CAN_ACT_HOLD_MS;
+        } else if (act_hold_ms[i] > 0U) {
+            act_hold_ms[i]--;
+        }
+
+        if (fault != 0U) {
+            led_on = 1U;
+        } else if (act_hold_ms[i] > 0U) {
+            led_on = ((now_ms % (2U * BRIDGE_LED_CAN_ACT_HALF_MS)) < BRIDGE_LED_CAN_ACT_HALF_MS)
+                         ? 1U
+                         : 0U;
+        }
+
+        set_pc_led(k_can_led_pin[i], led_on);
+    }
+}
+
 int main(void)
 {
     uint32_t reset_flags = RCC->CSR;
     uint32_t last_tick_ms = 0U;
+    uint8_t can_enabled;
 
     RCC->CSR |= RCC_CSR_RMVF;
     DBGMCU->CR |= DBGMCU_CR_DBG_IWDG_STOP;
@@ -169,21 +244,30 @@ int main(void)
 
     gpio_init();
 
-    RCC->APB1ENR |= RCC_APB1ENR_CAN1EN | RCC_APB1ENR_CAN2EN;
-    RCC->APB1RSTR |= RCC_APB1RSTR_CAN1RST | RCC_APB1RSTR_CAN2RST;
-    RCC->APB1RSTR &= ~(RCC_APB1RSTR_CAN1RST | RCC_APB1RSTR_CAN2RST);
+    can_enabled =
+        ((g_bridge_diag.clock_source == BRIDGE_CLK_HSE_72MHZ) ||
+         ((BRIDGE_REQUIRE_HSE_LOCK == 0) &&
+          (g_bridge_diag.clock_source == BRIDGE_CLK_HSI_36MHZ_FALLBACK)))
+            ? 1U
+            : 0U;
 
-    bridge_can_hw_init_pair(&g_bridge, CAN_BTR_VALUE, BRIDGE_INIT_WAIT_LOOPS);
+    if (can_enabled != 0U) {
+        RCC->APB1ENR |= RCC_APB1ENR_CAN1EN | RCC_APB1ENR_CAN2EN;
+        RCC->APB1RSTR |= RCC_APB1RSTR_CAN1RST | RCC_APB1RSTR_CAN2RST;
+        RCC->APB1RSTR &= ~(RCC_APB1RSTR_CAN1RST | RCC_APB1RSTR_CAN2RST);
 
-    NVIC_SetPriority(CAN1_RX0_IRQn, BRIDGE_CAN1_IRQ_PRIO);
-    NVIC_SetPriority(CAN1_TX_IRQn, BRIDGE_CAN1_IRQ_PRIO);
-    NVIC_SetPriority(CAN2_RX0_IRQn, BRIDGE_CAN2_IRQ_PRIO);
-    NVIC_SetPriority(CAN2_TX_IRQn, BRIDGE_CAN2_IRQ_PRIO);
+        bridge_can_hw_init_pair(&g_bridge, CAN_BTR_VALUE, BRIDGE_INIT_WAIT_LOOPS);
 
-    NVIC_EnableIRQ(CAN1_RX0_IRQn);
-    NVIC_EnableIRQ(CAN1_TX_IRQn);
-    NVIC_EnableIRQ(CAN2_RX0_IRQn);
-    NVIC_EnableIRQ(CAN2_TX_IRQn);
+        NVIC_SetPriority(CAN1_RX0_IRQn, BRIDGE_CAN1_IRQ_PRIO);
+        NVIC_SetPriority(CAN1_TX_IRQn, BRIDGE_CAN1_IRQ_PRIO);
+        NVIC_SetPriority(CAN2_RX0_IRQn, BRIDGE_CAN2_IRQ_PRIO);
+        NVIC_SetPriority(CAN2_TX_IRQn, BRIDGE_CAN2_IRQ_PRIO);
+
+        NVIC_EnableIRQ(CAN1_RX0_IRQn);
+        NVIC_EnableIRQ(CAN1_TX_IRQn);
+        NVIC_EnableIRQ(CAN2_RX0_IRQn);
+        NVIC_EnableIRQ(CAN2_TX_IRQn);
+    }
 
     iwdg_init();
 
@@ -191,7 +275,12 @@ int main(void)
         uint32_t now_ms = g_tick_ms;
         if (now_ms != last_tick_ms) {
             last_tick_ms = now_ms;
-            bridge_housekeeping_1ms(&g_bridge, now_ms);
+            if (can_enabled != 0U) {
+                bridge_housekeeping_1ms(&g_bridge, now_ms);
+            } else {
+                g_bridge_diag.uptime_ms = now_ms;
+            }
+            update_status_leds_1ms(now_ms, can_enabled);
             iwdg_kick();
         }
         __WFI();

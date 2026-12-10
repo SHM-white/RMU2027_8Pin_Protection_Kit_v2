@@ -59,10 +59,29 @@ _Static_assert((BRIDGE_TX_RING_SIZE & (BRIDGE_TX_RING_SIZE - 1U)) == 0U,
 #define BRIDGE_CAN2_IRQ_PRIO    2U /* Exposed 8-pin branch side */
 #define BRIDGE_SYSTICK_IRQ_PRIO 3U
 
+/*
+ * Require verified 16 MHz HSE + PLL lock before enabling CAN transceivers/controllers.
+ * Set to 0 only for crystal-less bench debugging with HSI fallback.
+ */
+#ifndef BRIDGE_REQUIRE_HSE_LOCK
+#define BRIDGE_REQUIRE_HSE_LOCK 1
+#endif
+
+/* Status LED pins on GPIOC (unused/NC on legacy Host & Module boards, safe to drive). */
+#define BRIDGE_LED_SYS_PIN  0U /* PC0: Blue — 1 Hz HSE OK, 10 Hz HSE fault */
+#define BRIDGE_LED_CAN1_PIN 1U /* PC1: Green — Safe side CAN1 (OFF=idle, blink=active, ON=fault) */
+#define BRIDGE_LED_CAN2_PIN 2U /* PC2: Red — Exposed side CAN2 (OFF=idle, blink=active, ON=fault) */
+
+#define BRIDGE_LED_SYS_HALF_PERIOD_MS  500U
+#define BRIDGE_LED_FAIL_HALF_PERIOD_MS 50U
+#define BRIDGE_LED_CAN_ACT_HALF_MS     50U
+#define BRIDGE_LED_CAN_ACT_HOLD_MS     120U
+
 /* Live SWD diagnostics identifiers. */
 #define BRIDGE_DIAG_MAGIC             0x524D3237UL /* "RM27" */
-#define BRIDGE_FW_VERSION             0x00010000UL /* v1.0.0 */
+#define BRIDGE_FW_VERSION             0x00010100UL /* v1.1.0 */
 #define BRIDGE_CLK_HSE_72MHZ          1U
 #define BRIDGE_CLK_HSI_36MHZ_FALLBACK 2U
+#define BRIDGE_CLK_HSI_FAIL           3U
 
 #endif /* BRIDGE_CONFIG_H */
